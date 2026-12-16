@@ -1,0 +1,100 @@
+---
+// Christmas brunch pop-up, /brunch/ and /en/brunch/. Content in src/data/brunch.json.
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import x from '../data/brunch.json';
+import img from '../assets/photos/brunch-popup.png';
+import { paths, type Lang } from '../i18n';
+import { breadcrumbs, SITE_URL } from '../lib/schema';
+
+const { lang = 'is' } = Astro.props as { lang?: Lang };
+const en = lang === 'en';
+const p = paths[lang];
+const l = (is: string, e: string) => (en ? e : is);
+const ended = x.end < new Date().toISOString().slice(0, 10);
+const book = l('Bóka borð', 'Book a table');
+
+const eventSchema = {
+  '@type': 'FoodEvent',
+  name: 'Jólabrunch pop-up á Skreið',
+  description: `${x.chefEn}. ${x.datesEn}.`,
+  startDate: x.firstSeating,
+  endDate: `${x.end}T16:00:00+00:00`,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  image: `${SITE_URL}/brunch-og.jpg`,
+  location: { '@id': `${SITE_URL}/#restaurant` },
+  organizer: { '@type': 'Organization', name: 'Skreið', url: SITE_URL },
+  performer: { '@type': 'Person', name: 'Lucas Keller' },
+  // No ticket: guests book a table and order from the menu. Price is the cheapest dish.
+  offers: { '@type': 'Offer', url: x.booking, price: String(Math.min(...x.sections.flatMap((s) => s.items.map((i) => Number(i.price.replace('.', '')))))), priceCurrency: 'ISK', availability: 'https://schema.org/InStock', validFrom: `${x.start}T00:00:00+00:00` },
+};
+---
+<Base lang={lang} title={l('Jólabrunch pop-up', 'Christmas brunch pop-up')}
+  description={l(`Jólabrunch pop-up á Skreið ${x.dates.toLowerCase()} með ${x.chef}. Huevos rancheros, morgunverðarburrito, súrdeigspönnukökur og fleira. Bókaðu borð.`, `Christmas brunch pop-up at Skreið, ${x.datesEn}, with ${x.chefEn}. Huevos rancheros, breakfast burrito, sourdough pancakes and more. Book a table.`)}
+  og={{ src: '/brunch-og.jpg', width: 1280, height: 720, alt: l('Jólabrunch pop-up á Skreið', 'Christmas brunch pop-up at Skreið') }}
+  schema={[eventSchema, breadcrumbs([{ name: 'Skreið', path: p.home }, { name: l('Jólabrunch', 'Christmas brunch'), path: p.brunch }])]}>
+  <section class="wrap bhero">
+    <div class="bhero-text">
+      <p class="eyebrow">Pop-up · {en ? x.datesShortEn : x.datesShort}</p>
+      <h1 class="bh1">{l('Jólabrunch', 'Christmas brunch')}</h1>
+      {ended
+        ? <p class="lead">{l('Brunch pop-up-ið er liðið. Takk fyrir komuna!', 'The brunch pop-up has ended. Thank you for coming!')}</p>
+        : <p class="lead">{l(`${x.chef} snýr aftur í eldhúsið á Skreið. Jólalegur brunch um helgina.`, `${x.chefEn} is back in Skreið's kitchen for a Christmas brunch this weekend.`)}</p>}
+      {!ended && (
+        <dl class="bfacts">
+          <div><dt>{l('Hvenær', 'When')}</dt><dd>{en ? x.datesEn : x.dates}</dd></div>
+          <div><dt>{l('Komutímar', 'Seatings')}</dt><dd>{en ? x.timesEn : x.times}</dd></div>
+        </dl>
+      )}
+      {!ended && <p class="bnote">{en ? x.seatingEn : x.seating}</p>}
+      {!ended && <div class="btn-row bbtns"><a class="btn btn-primary" href={x.booking} target="_blank" rel="noopener">{book}</a><a class="btn" href="#sedill">{l('Sjá seðilinn', 'See the menu')}</a></div>}
+    </div>
+    <div class="bhero-img">
+      <Image src={img} alt={l(`Jólabrunch pop-up með ${x.chef}`, `Christmas brunch pop-up with ${x.chefEn}`)} widths={[640, 960, 1280]} sizes="(max-width: 860px) 100vw, 55vw" loading="eager" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section id="sedill" class="wrap section bmenu">
+    {x.sections.map((s) => (
+      <div class="bsec">
+        <h2 class="bh2">{en ? s.nameEn : s.name}</h2>
+        <dl class="blist">
+          {s.items.map((d) => (
+            <div>
+              <dt>{en ? d.nameEn : d.name}<span>{en ? d.descEn : d.desc}</span><span class="alt" lang={en ? 'is' : 'en'}>{en ? d.desc : d.descEn}</span></dt>
+              <dd>{d.price} kr.</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+    {!ended && <div class="btn-row bend"><a class="btn btn-primary" href={x.booking} target="_blank" rel="noopener">{book}</a><a class="btn" href={p.menu}>{l('Venjulegi matseðillinn', 'Regular menu')}</a></div>}
+  </section>
+</Base>
+
+<style>
+  .bhero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; padding-top: 48px; }
+  .bhero-text { min-width: 0; }
+  .bh1 { font-size: clamp(52px, 7vw, 100px); line-height: .95; margin: 18px 0 20px; }
+  .bfacts { margin: 28px 0 0; display: grid; gap: 10px; }
+  .bfacts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .bfacts dt { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-top: 3px; }
+  .bfacts dd { margin: 0; font-size: 17px; }
+  .bnote { margin-top: 14px; font-size: 15px; color: var(--muted); }
+  .bbtns { margin-top: 28px; }
+  .bhero-img img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+  @media (max-width: 860px) { .bhero { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; } .bhero-img { order: -1; } }
+
+  .bmenu { max-width: 860px; }
+  .bsec + .bsec { margin-top: 48px; }
+  .bh2 { font-size: 34px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); }
+  .blist { margin: 0; }
+  .blist div { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .blist dt { font-family: var(--serif); font-size: 24px; line-height: 1.25; }
+  .blist dt span { display: block; font-family: inherit; font-family: var(--sans); font-size: 16px; color: var(--ink-2, var(--ink)); margin-top: 4px; }
+  .blist dt span.alt { font-style: italic; color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .blist dd { margin: 0; white-space: nowrap; font-family: var(--serif); font-size: 22px; }
+  .bend { margin-top: 48px; justify-content: center; }
+  @media (max-width: 760px) { .blist dt { font-size: 20px; } .blist dd { font-size: 18px; } }
+</style>

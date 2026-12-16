@@ -1,0 +1,34 @@
+{
+  "_help": "Holiday set menus on /hatidarsedill/ and /en/holidays/. The page and the front-page link show until 'end'.",
+  "end": "2027-01-01",
+  "price": "19.990",
+  "priceEn": "19,990",
+  "pairing": "9.990",
+  "pairingEn": "9,990",
+  "menus": [
+    {
+      "id": "jol",
+      "name": "Jól", "nameEn": "Christmas",
+      "days": "Aðfangadagskvöld og jóladagskvöld, 24. og 25. desember",
+      "daysEn": "Christmas Eve and Christmas Day, 24 and 25 December",
+      "intro": "Við höldum jólin hátíðleg á Skreið og bjóðum gestum okkar að njóta sérstaks hátíðarmatseðils að kvöldi aðfangadags og jóladags.",
+      "introEn": "Join us at Skreið as we celebrate Christmas with a specially curated festive tasting menu, served on the evenings of Christmas Eve and Christmas Day.",
+      "courses": ["Platti með klassískum jólasmáréttum", "Íslensk hörpuskel og leturhumar, bisque, epli, dill og saffran", "Grilluð nautalund, reyktar kartöflur, gljáðar gulrætur og Bordelaise-sósa", "Mjólkursúkkulaði, rúgbrauð, pera og vanilla"],
+      "coursesEn": ["Platter of classic Icelandic Christmas appetizers", "Icelandic scallops and langoustine, bisque, apple, dill and saffron", "Grilled beef tenderloin, smoked potato purée, glazed carrots and bordelaise sauce", "Milk chocolate, rye bread, pear and vanilla"],
+      "outro": "Við hlökkum til að eiga með ykkur notalega jólastund yfir góðum mat og drykk í hlýlegu umhverfi á Skreið.",
+      "outroEn": "We look forward to sharing a wonderful Christmas evening with you, filled with good food, fine drinks and the warm atmosphere of Skreið."
+    },
+    {
+      "id": "aramot",
+      "name": "Áramót", "nameEn": "New Year",
+      "days": "Gamlárskvöld og nýárskvöld, 31. desember og 1. janúar",
+      "daysEn": "New Year's Eve and New Year's Day, 31 December and 1 January",
+      "intro": "Við kveðjum gamla árið og fögnum því nýja á Skreið með sérstökum hátíðarmatseðli að kvöldi gamlársdags og nýársdags.",
+      "introEn": "Join us at Skreið as we bid farewell to the old year and welcome the new with a specially curated festive tasting menu, served on the evenings of New Year's Eve and New Year's Day.",
+      "courses": ["Pintxos þrenna", "Nautacarpaccio, manchego, Espelette-pipar, reyktar möndlur og ólífur", "Magret-andabringa, króketta, rauðrófa, kartöflur og hindber", "Hvítt súkkulaði, skyr, kex, sítrus og mangó"],
+      "coursesEn": ["Pintxos trio", "Beef carpaccio, manchego, piment d'Espelette, smoked almonds and olives", "Magret duck breast, croquette, beetroot, potato purée and raspberries", "White chocolate, skyr, crumble, citrus and mango"],
+      "outro": "Við hlökkum til að fagna áramótunum með ykkur yfir góðum mat og ljúfum drykkjum í hlýlegu og hátíðlegu umhverfi á Skreið.",
+      "outroEn": "We look forward to celebrating the New Year with you over exceptional food and fine drinks in the warm and festive atmosphere of Skreið."
+    }
+  ]
+}

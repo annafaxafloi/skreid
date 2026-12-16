@@ -1,0 +1,89 @@
+---
+// Holiday set menus (Christmas and New Year), /hatidarsedill/ and /en/holidays/.
+// Content in src/data/holiday.json.
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import x from '../data/holiday.json';
+import site from '../data/site.json';
+import { paths, type Lang } from '../i18n';
+import { breadcrumbs } from '../lib/schema';
+
+const { lang = 'is' } = Astro.props as { lang?: Lang };
+const en = lang === 'en';
+const p = paths[lang];
+const l = (is: string, e: string) => (en ? e : is);
+const booking = en ? site.links.bookingEn : site.links.booking;
+const ended = x.end < new Date().toISOString().slice(0, 10);
+const price = en ? `ISK ${x.priceEn}` : `${x.price} kr.`;
+const pairing = en ? `ISK ${x.pairingEn}` : `${x.pairing} kr.`;
+---
+<Base lang={lang} title={l('Hátíðarseðill', 'Holiday menu')}
+  description={l(`Sérstakur hátíðarmatseðill á Skreið á aðfangadags-, jóladags-, gamlárs- og nýárskvöld. ${x.price} kr. á mann með fordrykk, vínpörun ${x.pairing} kr.`, `Festive tasting menus at Skreið on Christmas Eve, Christmas Day, New Year's Eve and New Year's Day. ISK ${x.priceEn} per person with a welcome drink, wine pairing ISK ${x.pairingEn}.`)}
+  schema={[breadcrumbs([{ name: 'Skreið', path: p.home }, { name: l('Hátíðarseðill', 'Holiday menu'), path: p.holiday }])]}>
+  <section class="wrap hm-hero">
+   <div class="hm-hero-text">
+    <nav class="hm-lang" aria-label={l('Tungumál', 'Language')}>
+      <a href={paths.en.holiday} lang="en" hreflang="en" aria-current={en ? 'page' : undefined}>English</a>
+      <a href={paths.is.holiday} lang="is" hreflang="is" aria-current={en ? undefined : 'page'}>Íslenska</a>
+    </nav>
+    <p class="eyebrow">{l('Jól og áramót', 'Christmas & New Year')}</p>
+    <h1 class="hm-h1">{l('Hátíðarseðill', 'Holiday menu')}</h1>
+    {ended
+      ? <p class="lead">{l('Hátíðarseðlinum er lokið. Takk fyrir komuna og gleðilegt nýtt ár!', 'The holiday menus have ended. Thank you, and happy New Year!')}</p>
+      : <p class="lead">{l('Fjögurra rétta hátíðarmatseðill með fordrykk á aðfangadags-, jóladags-, gamlárs- og nýárskvöld.', "A four-course festive tasting menu with a welcome drink on Christmas Eve, Christmas Day, New Year's Eve and New Year's Day.")}</p>}
+    <dl class="hm-facts">
+      <div><dt>{l('Verð', 'Price')}</dt><dd>{price} {l('á mann, með fordrykk', 'per person, welcome drink included')}</dd></div>
+      <div><dt>{l('Vínpörun', 'Wine pairing')}</dt><dd>{pairing} {l('á mann', 'per person')}</dd></div>
+      <div><dt>{l('Tími', 'Duration')}</dt><dd>{l('Um tvær og hálf klukkustund', 'About two and a half hours')}</dd></div>
+    </dl>
+    {!ended && <div class="btn-row hm-btns"><a class="btn btn-primary" href={booking} target="_blank" rel="noopener">{l('Bóka borð', 'Book a table')}</a>{x.menus.map((m) => <a class="btn" href={`#${m.id}`}>{en ? m.nameEn : m.name}</a>)}</div>}
+   </div>
+    <Photo name="jol-hero" alt={l('Hátíðlegt borð við veggteppið á Skreið, með greni, berjum og ljósum', 'A festive table by the tapestry at Skreið, with pine, berries and fairy lights')} eager class="hm-hero-photo" sizes="(max-width: 860px) 100vw, 42vw" widths={[480, 800, 1152]} position="center 45%" />
+  </section>
+
+  {x.menus.map((m, i) => (
+    <section class={`wrap section hm-menu${i % 2 ? ' flip' : ''}`} id={m.id}>
+      <Photo name={i % 2 ? 'jol-forrettir' : 'jol-table'} alt={l('Hátíðarstemning á Skreið', 'Festive atmosphere at Skreið')} class="hm-menu-photo" sizes="(max-width: 860px) 100vw, 36vw" widths={[480, 800, 1152]} position="center 40%" />
+      <div class="hm-menu-text">
+      <p class="eyebrow">{en ? m.daysEn : m.days}</p>
+      <h2 class="hm-h2">{en ? m.nameEn : m.name}</h2>
+      <p class="hm-intro">{en ? m.introEn : m.intro}</p>
+      <ol class="hm-courses">
+        {(en ? m.coursesEn : m.courses).map((c) => <li>{c}</li>)}
+      </ol>
+      <p class="hm-outro">{en ? m.outroEn : m.outro}</p>
+      </div>
+    </section>
+  ))}
+
+  {!ended && <section class="wrap section hm-end"><a class="btn btn-primary" href={booking} target="_blank" rel="noopener">{l('Bóka borð', 'Book a table')}</a></section>}
+</Base>
+
+<style>
+  .hm-hero { padding-top: 48px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .hm-hero :global(.hm-hero-photo) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  .hm-lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin-bottom: 22px; background: rgba(255,255,255,.35); }
+  .hm-lang a { padding: 7px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .hm-lang a[aria-current] { background: var(--accent); color: var(--paper); }
+  .hm-lang a:not([aria-current]):hover { background: rgba(0,0,0,.06); }
+  .hm-h1 { font-size: clamp(52px, 7vw, 100px); line-height: .95; margin: 16px 0 20px; }
+  .hm-facts { margin: 28px 0 0; display: grid; gap: 10px; }
+  .hm-facts div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .hm-facts dt { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-top: 3px; }
+  .hm-facts dd { margin: 0; font-size: 17px; }
+  .hm-btns { margin-top: 28px; }
+  .hm-menu { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; }
+  .hm-menu.flip { grid-template-columns: 1.2fr .8fr; }
+  .hm-menu.flip :global(.hm-menu-photo) { order: 2; }
+  .hm-menu :global(.hm-menu-photo) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+  .hm-menu-text { text-align: center; }
+  .hm-h2 { font-size: clamp(40px, 5vw, 64px); margin: 12px 0 18px; }
+  .hm-intro, .hm-outro { font-size: 18px; color: var(--ink-2, var(--ink)); max-width: 620px; margin-inline: auto; }
+  .hm-outro { margin-top: 32px; font-style: italic; color: var(--muted); }
+  .hm-courses { list-style: none; margin: 36px auto 0; padding: 0; max-width: 560px; }
+  .hm-courses li { font-family: var(--serif); font-size: 24px; line-height: 1.35; padding: 0 0 22px; }
+  .hm-courses li + li::before { content: '*'; display: block; color: var(--accent); font-size: 22px; margin-bottom: 18px; }
+  .hm-end { text-align: center; padding-top: 0; }
+  @media (max-width: 860px) { .hm-hero, .hm-menu, .hm-menu.flip { grid-template-columns: 1fr; gap: 28px; } .hm-hero :global(.hm-hero-photo) { order: 1; aspect-ratio: 4 / 3; } .hm-menu :global(.hm-menu-photo), .hm-menu.flip :global(.hm-menu-photo) { order: 0; aspect-ratio: 16 / 10; } }
+  @media (max-width: 760px) { .hm-courses li { font-size: 20px; } .hm-facts div { grid-template-columns: 100px 1fr; } }
+</style>

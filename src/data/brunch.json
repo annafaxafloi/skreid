@@ -1,0 +1,79 @@
+{
+  "_help": "Christmas brunch pop-up on /brunch/. Shown on the home page and in the bar at the top from 'start' to 'end', then it disappears by itself (the /brunch/ page stays but says the pop-up has ended).",
+  "start": "2026-11-30",
+  "end": "2026-12-06",
+  "firstSeating": "2026-12-05T10:30:00+00:00",
+  "booking": "https://www.dineout.is/skreid/event/jolabrunch?isolation=true",
+  "dates": "Laugardag 5. og sunnudag 6. desember",
+  "datesEn": "Saturday 5 and Sunday 6 December",
+  "datesShort": "Lau 5. og sun 6. des",
+  "datesShortEn": "Sat 5 & Sun 6 Dec",
+  "times": "10:30, 10:45, 12:15, 12:30 og 14:00",
+  "timesEn": "10:30, 10:45, 12:15, 12:30 and 14:00",
+  "seating": "Hvert borð er í um það bil 1,5 klst., nema kl. 14:00 þegar enginn tímarammi er. Vinsamlegast mætið á réttum tíma.",
+  "seatingEn": "Each table is about 1.5 hours, except at 14:00 when there is no time limit. Please arrive on time.",
+  "chef": "Lucas Keller frá Coocoo's Nest",
+  "chefEn": "Lucas Keller of Coocoo's Nest",
+  "sections": [
+    {
+      "name": "Egg",
+      "nameEn": "Huevos / Eggs",
+      "items": [
+        {
+          "name": "Huevos Rancheros",
+          "nameEn": "Huevos Rancheros",
+          "price": "3.900",
+          "desc": "Grænmetis- og baunapottréttur með tveimur hleyptum eggjum, borinn fram á maístortillum",
+          "descEn": "Vegetable bean stew with 2 poached eggs, served over corn tortillas"
+        },
+        {
+          "name": "Morgunverðarburrito",
+          "nameEn": "Breakfast Burrito",
+          "price": "3.900",
+          "desc": "Hrærð egg, baunir, ostur, kartöflur og salsa",
+          "descEn": "Scrambled eggs, beans, cheese, potatoes and salsa"
+        },
+        {
+          "name": "Egg Flores",
+          "nameEn": "Egg Flores",
+          "price": "3.900",
+          "desc": "Tvö hleypt egg á ristuðu súrdeigsbrauði með svartkáli og manchego-ostasósu",
+          "descEn": "Two poached eggs over toasted sourdough with cavolo nero and Manchego cheese sauce"
+        }
+      ]
+    },
+    {
+      "name": "Til hliðar",
+      "nameEn": "Sides",
+      "items": [
+        {
+          "name": "Patatas snillingdingur",
+          "nameEn": "Patatas snillingdingur",
+          "price": "2.100",
+          "desc": "Kartöflur með sterkkryddaðri snillingdingursósu og manchego-ostasósu",
+          "descEn": "Potatoes served with spicy snillingdingur sauce and Manchego cheese sauce"
+        },
+        {
+          "name": "Ofnbakað grasker",
+          "nameEn": "Roasted pumpkin",
+          "price": "2.100",
+          "desc": "Með brúnuðu smjöri og heslihnetu-salsa macha",
+          "descEn": "With brown butter and hazelnut salsa macha"
+        }
+      ]
+    },
+    {
+      "name": "Sætt",
+      "nameEn": "Sweet",
+      "items": [
+        {
+          "name": "Súrdeigspönnukökur",
+          "nameEn": "Sourdough pancakes",
+          "price": "2.800",
+          "desc": "Með kanilsmjöri og hlynsírópi",
+          "descEn": "With cinnamon butter and maple syrup"
+        }
+      ]
+    }
+  ]
+}

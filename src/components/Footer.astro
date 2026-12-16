@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import site from '../data/site.json';
+import logo from '../assets/logo/skreid-merki-ljos.png';
+import icon from '../assets/logo/skreid-icon-ljos.png';
+import { t, type Lang } from '../i18n';
+
+const { lang = 'is' } = Astro.props as { lang?: Lang };
+const s = t(lang);
+const en = lang === 'en';
+const tel = site.phone.replace(/\s/g, '');
+const fmt = (x: string) => x.replace(':00', '');
+---
+<footer id="heimsokn" class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <Image src={logo} alt="Skreið" class="f-logo" height={48} densities={[1, 2]} />
+      <p class="f-addr"><a href={site.links.maps}>{site.address.street}<br />{site.address.postcode} {site.address.city}{en ? ', Iceland' : ''}</a></p>
+      <p class="f-contact"><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:${tel}`}>{site.phone}</a></p>
+    </div>
+    <div>
+      <h2 class="f-h">{s.hours}</h2>
+      <dl class="f-hours">
+        {site.hours.map((h) => (
+          <div><dt>{en ? h.labelEn : h.label}</dt><dd>{fmt(h.open)} - {fmt(h.close)}</dd></div>
+        ))}
+      </dl>
+      <p class="f-note">{en ? site.kitchenNoteEn : site.kitchenNote}</p>
+      <div class="f-special" data-special={JSON.stringify(site.specialDays)} data-lang={lang} data-closed={s.closedDay} hidden>
+        <h3 class="f-special-h">{s.holidayHours}</h3>
+        <dl class="f-hours f-special-list"></dl>
+      </div>
+    </div>
+    <div class="f-map">
+      <iframe
+        title={s.mapTitle}
+        src="https://www.google.com/maps?q=Skrei%C3%B0,+Laugavegur+4,+101+Reykjav%C3%ADk&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+  <div class="wrap f-bottom">
+    <span class="f-copy"><Image src={icon} alt="" class="f-icon" height={28} densities={[1, 2]} /> © {new Date().getFullYear()} Skreið · <a href="#" data-cookie-settings>{lang === 'en' ? 'Cookies' : 'Vafrakökur'}</a></span>
+    <span class="f-social"><a href={site.links.instagram}>Instagram</a><a href={site.links.facebook}>Facebook</a></span>
+  </div>
+</footer>
+
+<script>
+  import { upcomingSpecial, shortDate } from '../lib/special';
+  document.querySelectorAll<HTMLElement>('.f-special[data-special]').forEach((box) => {
+    const lang = box.dataset.lang === 'en' ? 'en' : 'is';
+    const list = upcomingSpecial(JSON.parse(box.dataset.special || '[]'), 30);
+    const dl = box.querySelector('.f-special-list');
+    if (!list.length || !dl) return;
+    const f = (x?: string) => (x || '').replace(':00', '');
+    dl.innerHTML = '';
+    for (const d of list) {
+      const row = document.createElement('div');
+      const dt = document.createElement('dt');
+      const name = lang === 'en' ? d.labelEn || d.label : d.label;
+      dt.textContent = shortDate(d.date, lang) + (name ? ` · ${name}` : '');
+      const dd = document.createElement('dd');
+      dd.textContent = d.closed || !d.open ? box.dataset.closed || '' : `${f(d.open)} - ${f(d.close)}`;
+      const note = lang === 'en' ? d.noteEn || d.note : d.note;
+      if (note) { const n = document.createElement('span'); n.className = 'f-special-note'; n.textContent = note; dt.append(n); }
+      row.append(dt, dd); dl.append(row);
+    }
+    box.hidden = false;
+  });
+</script>
+
+<style>
+  .f-special { margin-top: 22px; }
+  .f-special :global(.f-special-note) { display: block; font-size: 13px; opacity: .7; }
+  .f-special[hidden] { display: none; }
+  /* Rows are added by the script, so they need :global to get the row styles. */
+  .f-special-list :global(div) { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid #3A322C; }
+  .f-special-list :global(div:last-child) { border-bottom: 0; }
+  .f-special-list :global(dt) { margin: 0; }
+  .f-special-list :global(dd) { margin: 0; white-space: nowrap; }
+  .f-special-h { margin: 0 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; font-weight: 600; }
+  .site-footer { background: var(--ink); color: #EDE3D3; }
+  .site-footer a { color: #EDE3D3; }
+  .cols { display: flex; flex-wrap: wrap; gap: 48px; padding-top: 88px; padding-bottom: 48px; }
+  .cols > div { flex: 1 1 280px; min-width: 0; }
+  .f-logo { height: 48px; width: auto; }
+  .f-icon { height: 28px; width: auto; opacity: .5; }
+  .f-addr { margin-top: 20px; font-size: 17px; }
+  .f-contact { margin-top: 16px; font-size: 16px; line-height: 1.9; }
+  .f-h { font-family: var(--sans); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 14px; }
+  .f-hours { margin: 0; font-size: 16px; }
+  .f-hours div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid #3A322C; }
+  .f-hours div:last-child { border-bottom: 0; }
+  .f-hours dd { margin: 0; }
+  .f-note { margin-top: 12px; font-size: 14px; color: #BFB2A3; }
+  .f-map { min-height: 260px; border-radius: var(--radius); overflow: hidden; background: #2C2420; }
+  .f-map iframe { width: 100%; height: 100%; min-height: 260px; border: 0; filter: grayscale(.4) contrast(.95); }
+  .f-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 40px; border-top: 1px solid #3A322C; font-size: 14px; color: #BFB2A3; }
+  .f-social { display: flex; gap: 24px; align-items: center; }
+  .f-copy { display: inline-flex; align-items: center; gap: 12px; }
+  @media (max-width: 760px) { .cols { padding-top: 56px; } }
+</style>

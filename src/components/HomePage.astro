@@ -1,0 +1,234 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import TodayHours from './TodayHours.astro';
+import GoodToKnow from './GoodToKnow.astro';
+import HappyHourTimes from './HappyHourTimes.astro';
+import site from '../data/site.json';
+import xmas from '../data/christmas.json';
+import brunch from '../data/brunch.json';
+import HolidayHours from './HolidayHours.astro';
+import { Image } from 'astro:assets';
+import brunchImg from '../assets/photos/brunch-popup.png';
+import { t, paths, type Lang } from '../i18n';
+
+const { lang = 'is' } = Astro.props as { lang?: Lang };
+const s = t(lang);
+const en = lang === 'en';
+const p = paths[lang];
+const booking = en ? site.links.bookingEn : site.links.booking;
+const giftcard = en ? site.links.giftcardEn : site.links.giftcard;
+const xmasLive = xmas.end >= new Date().toISOString().slice(0, 10);
+const brunchLive = brunch.end >= new Date().toISOString().slice(0, 10);
+const tones = ['#C9B28C', '#B9896A', '#8A5A44', '#D8BF94'];
+---
+<Base lang={lang}>
+  <!-- Hero -->
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">{s.heroEyebrow} · {site.address.street}</p>
+      <h1 class="hero-h" set:html={s.heroTitle} />
+      <p class="lead">{s.heroLead}</p>
+      {s.heroSub && <p class="en" lang="en">{s.heroSub}</p>}
+      <div class="btn-row hero-btns">
+        <a class="btn btn-primary" href={booking}>{s.book}</a>
+        <a class="btn" href={p.menu}>{s.seeMenu}</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <Photo name="hero" alt={s.heroAlt} label="Mynd vantar: hero.jpg" tone="#8A3A2B" class="hero-photo" eager sizes="(max-width: 760px) 100vw, 55vw" position="center 62%" />
+      <TodayHours class="hero-hours" lang={lang} />
+    </div>
+  </section>
+
+  {brunchLive && (
+    <section class="wrap brunch-band" data-until={brunch.end}>
+      <a class="brunch-card" href={p.brunch}>
+        <Image src={brunchImg} alt={en ? 'Christmas brunch pop-up at Skreið' : 'Jólabrunch pop-up á Skreið'} widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 50vw" class="brunch-img" />
+        <div class="brunch-text">
+          <p class="eyebrow brunch-eyebrow">Pop-up · {en ? brunch.datesShortEn : brunch.datesShort}</p>
+          <h2 class="h2">{en ? 'Christmas brunch' : 'Jólabrunch'}</h2>
+          <p class="brunch-p">{en ? `${brunch.chefEn} is back in our kitchen this weekend.` : `${brunch.chef} snýr aftur í eldhúsið um helgina.`}</p>
+          <span class="xmas-link">{en ? 'Menu and booking' : 'Matseðill og bókun'} →</span>
+        </div>
+      </a>
+    </section>
+  )}
+
+  {xmasLive && (
+    <section class="wrap xmas-band" data-until={xmas.end}>
+      <a class="xmas-card" href={p.xmas}>
+        <Photo name="jol-table" alt={en ? "Christmas dishes at Skreið" : "Jólaréttir á Skreið"} position="center 70%" class="xmas-photo" sizes="(max-width: 760px) 100vw, 40vw" widths={[480, 800, 1152]} />
+        <div class="xmas-text">
+          <p class="eyebrow xmas-eyebrow">{en ? 'Christmas 2026' : 'Jól 2026'}</p>
+          <h2 class="h2">{en ? xmas.titleEn : xmas.title}</h2>
+          <p class="xmas-p">{en ? 'A Basque-style Christmas menu with Icelandic produce.' : 'Baskneskur jólaseðill með íslensku hráefni.'}</p>
+          <p class="xmas-price"><b>{xmas.price} kr.</b> {en ? 'per person' : 'á mann'} · {en ? 'wine pairing' : 'vínpörun'} {xmas.pairing} kr.</p>
+          <span class="xmas-link">{en ? 'See the Christmas menu' : 'Sjá jólaseðilinn'} →</span>
+        </div>
+      </a>
+    </section>
+  )}
+
+  <HolidayHours lang={lang} />
+
+  <!-- Chef's choice -->
+  <section class="wrap section chef">
+    <div class="chef-text">
+      <h2 class="h2">{en ? site.chefsChoice.titleEn : site.chefsChoice.title}</h2>
+      <p class="lead">{en ? site.chefsChoice.textEnLong : site.chefsChoice.text}</p>
+      {!en && <p class="en" lang="en">{site.chefsChoice.textEn}</p>}
+      {en && <p class="en" lang="is">{site.chefsChoice.title}</p>}
+    </div>
+    <div class="chef-card">
+      <p class="chef-per">{s.perPerson}</p>
+      <p class="chef-price">{site.chefsChoice.price} kr.</p>
+      <a href={booking}>{s.bookGroup}</a>
+    </div>
+  </section>
+
+  <!-- Featured dishes -->
+  <section class="dishes-band">
+    <div class="wrap section">
+      <div class="row-head">
+        <h2 class="h2">{s.fromMenu}</h2>
+        <a href={p.menu}>{s.fullMenu}</a>
+      </div>
+      <div class="dishes">
+        {site.featured.map((d, i) => (
+          <article class="dish">
+            <Photo name={d.photo} alt={en ? d.nameEn : d.name} label={`Mynd vantar: ${d.photo}.jpg`} tone={tones[i % tones.length]} class="dish-photo" sizes="(max-width: 760px) 240px, 25vw" widths={[320, 480, 720]} />
+            <h3>{en ? d.nameEn : d.name}</h3>
+            <p class="dish-desc">{en ? d.descEn : d.desc}</p>
+            {en && <p class="dish-is" lang="is">{d.name}</p>}
+            <p class="dish-price">{d.price} kr.</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Happy hour -->
+  <section id="gledistund" class="hh">
+    <div class="wrap section hh-inner">
+      <div class="hh-text">
+        <p class="eyebrow hh-eyebrow">{s.hhEyebrow}</p>
+        <h2 class="hh-h">{en ? site.happyHour.whenShortEn : site.happyHour.when}</h2>
+        <HappyHourTimes lang={lang} />
+        <p class="hh-p">{en ? site.happyHour.textEn : site.happyHour.text}</p>
+        {!en && <p class="en hh-en" lang="en">{site.happyHour.textEn}</p>}
+      </div>
+      <dl class="prices hh-prices">
+        {site.happyHour.prices.map((pr) => <div><dt>{en ? pr.nameEn : pr.name}</dt><dd>{pr.price}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Good to know -->
+  <GoodToKnow lang={lang} />
+
+  <!-- The room -->
+  <section class="room" aria-label={s.roomLabel}>
+    <Photo name="barinn" alt={s.roomAlt} label="Mynd vantar: barinn.jpg" tone="#5A2A1E" class="room-photo" sizes="100vw" widths={[800, 1200, 1800, 2400]} position="center 55%" />
+    <p class="wrap room-cap">{site.address.street}, {site.address.postcode} {site.address.city}</p>
+  </section>
+
+  <!-- Gift card -->
+  <section id="gjafabref" class="wrap section gift">
+    <Photo name="gjafabref" alt={s.giftAlt} label="Mynd vantar: gjafabref.jpg" tone="#2C2420" class="gift-photo" />
+    <div class="gift-text">
+      <h2 class="h2">{s.giftTitle}</h2>
+      <p class="lead">{s.giftText}</p>
+      {s.giftSub && <p class="en" lang="en">{s.giftSub}</p>}
+      <div class="btn-row" style="margin-top: 32px"><a class="btn" href={giftcard}>{s.giftBuy}</a></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  { const d = new Date().toISOString().slice(0, 10); document.querySelectorAll<HTMLElement>('.xmas-band[data-until], .brunch-band[data-until]').forEach((el) => { if (el.dataset.until! < d) el.remove(); }); }
+</script>
+
+<style>
+  .brunch-band { padding-top: 120px; }
+  .brunch-band + .xmas-band { padding-top: 24px; }
+  .brunch-card { display: grid; grid-template-columns: 1.1fr 1fr; background: #AE0B0B; color: #FFF3E6; border-radius: var(--radius); overflow: hidden; text-decoration: none; }
+  .brunch-card:hover { color: #FFF3E6; }
+  .brunch-card :global(.brunch-img) { display: block; width: 100%; height: auto; }
+  .brunch-text { padding: 40px 48px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .brunch-eyebrow { color: #FFD9C2; }
+  .brunch-p { font-size: 19px; color: #FBE4D6; }
+  .brunch-card:hover .xmas-link { text-decoration-thickness: 2px; }
+  @media (max-width: 760px) { .brunch-band { padding-top: 64px; } .brunch-card { grid-template-columns: 1fr; } .brunch-text { padding: 26px 28px 30px; } }
+  .xmas-band { padding-top: 120px; }
+  .xmas-card { display: grid; grid-template-columns: 1fr 1.2fr; background: var(--accent); color: #FFF3E6; border-radius: var(--radius); overflow: hidden; text-decoration: none; }
+  .xmas-card:hover { color: #FFF3E6; }
+  .xmas-card :global(.xmas-photo) { border-radius: 0; height: 420px; }
+  .xmas-text { padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .xmas-eyebrow { color: var(--accent-soft); }
+  .xmas-p { font-size: 19px; color: #F3E6D6; }
+  .xmas-price { font-size: 16px; color: #F3E6D6; }
+  .xmas-price b { font-family: var(--serif); font-weight: 400; font-size: 34px; color: #FFF3E6; margin-right: 4px; }
+  .xmas-link { margin-top: 8px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+  .xmas-card:hover .xmas-link { text-decoration-thickness: 2px; }
+  @media (max-width: 760px) { .xmas-band { padding-top: 64px; } .xmas-card { grid-template-columns: 1fr; } .xmas-card :global(.xmas-photo) { height: auto; aspect-ratio: 4 / 3; } .xmas-text { padding: 28px; } }
+
+  .hero { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; padding-top: 48px; }
+  .hero-text { flex: 1 1 420px; min-width: 0; padding-bottom: 24px; }
+  .hero-text .eyebrow { margin-bottom: 20px; }
+  .hero-h { font-size: clamp(46px, 6.5vw, 96px); line-height: .98; letter-spacing: -.01em; }
+  .hero-btns { margin-top: 36px; }
+  .hero-media { flex: 1.25 1 520px; min-width: 0; position: relative; }
+  .hero-media :global(.hero-photo) { height: 640px; }
+  .hero-media :global(.hero-hours) { position: absolute; left: -32px; bottom: -40px; min-width: 250px; }
+
+  .chef { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding-top: 140px; }
+  .chef-text { flex: 1 1 380px; min-width: 0; }
+  .chef-card { flex: 0 1 360px; border: 1px solid var(--ink); border-radius: var(--radius); padding: 36px 40px; text-align: center; }
+  .chef-per { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .chef-price { font-family: var(--serif); font-size: 64px; line-height: 1; margin: 10px 0 24px; }
+  .chef-card a { font-weight: 500; font-size: 15px; }
+
+  .dishes-band { background: var(--paper-2); }
+  .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
+  .row-head a { font-weight: 500; }
+  .dishes { display: flex; flex-wrap: wrap; gap: 28px; }
+  .dish { flex: 1 1 260px; min-width: 0; }
+  .dish :global(.dish-photo) { aspect-ratio: 4 / 5; }
+  .dish h3 { font-size: 24px; margin: 18px 0 4px; }
+  .dish-desc { font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .dish-is { font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .dish-price { font-size: 15px; font-weight: 500; margin-top: 8px; }
+
+  .hh { background: var(--accent); color: #FFF3E6; }
+  .hh-inner { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .hh-text { flex: 1 1 420px; min-width: 0; }
+  .hh-eyebrow { color: var(--accent-soft); margin-bottom: 16px; }
+  .hh-h { font-size: clamp(44px, 5.5vw, 80px); line-height: 1; }
+  .hh-p { margin-top: 24px; font-size: 19px; max-width: 28em; }
+  .hh-en { color: var(--accent-soft); }
+  .hh-prices { flex: 0 1 420px; width: 100%; }
+  .hh-prices div:first-child { border-top: 0; }
+
+  .room { position: relative; }
+  .room :global(.room-photo) { height: min(70vw, 680px); border-radius: 0; }
+  .room-cap { position: absolute; left: 0; right: 0; bottom: 24px; color: #FFF8EE; font-family: var(--serif); font-style: italic; font-size: 18px; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+
+  .gift { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .gift :global(.gift-photo) { flex: 1 1 420px; min-width: 0; height: 440px; }
+  .gift-text { flex: 1 1 380px; min-width: 0; }
+
+  @media (max-width: 760px) {
+    .hero { padding-top: 0; gap: 0; flex-direction: column-reverse; align-items: stretch; }
+    .hero-media { margin: 0 calc(var(--pad) * -1); flex-basis: auto; }
+    .hero-media :global(.hero-photo) { height: 340px; border-radius: 0; }
+    .hero-media :global(.hero-hours) { position: static; margin: 16px var(--pad) 0; min-width: 0; }
+    .hero-text { padding-top: 28px; padding-bottom: 0; flex-basis: auto; }
+    .chef { padding-top: var(--sec); }
+    .chef-card { flex-basis: 100%; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; text-align: left; gap: 8px 16px; }
+    .chef-price { font-size: 40px; margin: 0; }
+    .dishes { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 4px; gap: 14px; }
+    .dish { flex: 0 0 240px; scroll-snap-align: start; }
+    .gift :global(.gift-photo) { height: 260px; flex-basis: 100%; }
+  }
+</style>

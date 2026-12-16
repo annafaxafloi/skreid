@@ -1,0 +1,35 @@
+---
+/**
+ * A photo slot. Drop an image into src/assets/photos/ named after the slot
+ * (e.g. hero.jpg, padron.webp) and it appears here, resized and compressed
+ * automatically. Until then a labelled placeholder is shown.
+ */
+import { Image } from 'astro:assets';
+
+interface Props {
+  name: string;          // file name without extension, e.g. "hero"
+  alt: string;           // describe the photo for screen readers and Google
+  label?: string;        // placeholder text while the photo is missing
+  tone?: string;         // placeholder background color
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+  style?: string;
+  position?: string;     // which part of the photo to keep when cropped, e.g. "center 70%"
+}
+
+const { name, alt, label, tone = '#8A5A44', widths = [480, 800, 1200, 1600], sizes = '(max-width: 760px) 100vw, 50vw', eager = false, class: cls = '', style = '', position = 'center' } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/photos/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const match = Object.entries(files).find(([path]) => path.split('/').pop()!.replace(/\.[^.]+$/, '').toLowerCase() === name.toLowerCase());
+---
+{match ? (
+  <div class={`photo ${cls}`} style={style}>
+    <Image src={match[1].default} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} style={`object-position:${position}`} />
+  </div>
+) : (
+  <div class={`photo photo-empty ${cls}`} style={`background:${tone};${style}`} role="img" aria-label={alt}>
+    <span>{label ?? `Mynd vantar: ${name}.jpg`}</span>
+  </div>
+)}

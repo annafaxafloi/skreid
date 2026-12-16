@@ -1,0 +1,327 @@
+{
+  "name": "Skreið",
+  "tagline": "Tapas og vín",
+  "description": "Baskneskur tapasbar á Laugavegi 4. Smáréttir undir baskneskum áhrifum, gott vín og hlý stemning.",
+  "descriptionEn": "Basque-inspired tapas and wine bar on Laugavegur 4 in central Reykjavík. Small plates, a wide wine list, cocktails, and happy hour every day.",
+  "metaDescription": "Baskneskur tapasbar á Laugavegi 4 í Reykjavík, opinn alla daga. Basque-inspired tapas, wine and cocktails in central Reykjavík.",
+  "metaDescriptionEn": "Basque-inspired tapas and wine bar on Laugavegur 4 in central Reykjavík, open every day. Small plates, a wide wine list and cocktails.",
+  "address": {
+    "street": "Laugavegur 4",
+    "postcode": "101",
+    "city": "Reykjavík"
+  },
+  "phone": "+354 784 0404",
+  "email": "skreid@skreid.is",
+  "links": {
+    "booking": "https://www.dineout.is/is/skreid?isolation=true",
+    "bookingEn": "https://www.dineout.is/en/skreid?isolation=true",
+    "giftcard": "https://takeaway.dineout.is/skreid/order?giftcard=true&lng=is",
+    "giftcardEn": "https://takeaway.dineout.is/skreid/order?giftcard=true&lng=en",
+    "maps": "https://maps.app.goo.gl/pRLPV9VkZFe68fGV9",
+    "instagram": "https://www.instagram.com/skreid.rvk/",
+    "facebook": "https://www.facebook.com/skreid.rvk"
+  },
+  "hours": [
+    {
+      "label": "Mánudag - þriðjudag",
+      "short": "Mán - þri",
+      "labelEn": "Monday - Tuesday",
+      "shortEn": "Mon - Tue",
+      "days": [
+        1,
+        2
+      ],
+      "open": "17:00",
+      "close": "23:00"
+    },
+    {
+      "label": "Miðvikudag - fimmtudag",
+      "short": "Mið - fim",
+      "labelEn": "Wednesday - Thursday",
+      "shortEn": "Wed - Thu",
+      "days": [
+        3,
+        4
+      ],
+      "open": "15:00",
+      "close": "23:00"
+    },
+    {
+      "label": "Föstudag - laugardag",
+      "short": "Fös - lau",
+      "labelEn": "Friday - Saturday",
+      "shortEn": "Fri - Sat",
+      "days": [
+        5,
+        6
+      ],
+      "open": "15:00",
+      "close": "24:00"
+    },
+    {
+      "label": "Sunnudag",
+      "short": "Sun",
+      "labelEn": "Sunday",
+      "shortEn": "Sun",
+      "days": [
+        0
+      ],
+      "open": "15:00",
+      "close": "23:00"
+    }
+  ],
+  "_specialDaysHelp": "Days with different hours. Closed: {\"date\": \"2026-12-24\", \"closed\": true, \"label\": \"Aðfangadagur\", \"labelEn\": \"Christmas Eve\"}. Other hours: add \"open\" and \"close\" instead of \"closed\". Past dates are ignored, so old ones can stay. Optional \"note\"/\"noteEn\" shows under the day (e.g. set menu only). The front page shows a holiday-hours card for days from \"holidayCard.from\" to \"holidayCard.to\".",
+  "specialDays": [
+    {
+      "date": "2026-12-23",
+      "open": "12:00",
+      "close": "23:00",
+      "label": "Þorláksmessa",
+      "labelEn": "St. Þorlákur's Day"
+    },
+    {
+      "date": "2026-12-24",
+      "open": "17:00",
+      "close": "23:00",
+      "label": "Aðfangadagur",
+      "labelEn": "Christmas Eve",
+      "note": "Hátíðarseðill, 19.990 kr. á mann",
+      "noteEn": "Holiday set menu, ISK 19,990 per person"
+    },
+    {
+      "date": "2026-12-25",
+      "open": "17:00",
+      "close": "23:00",
+      "label": "Jóladagur",
+      "labelEn": "Christmas Day",
+      "note": "Hátíðarseðill, 19.990 kr. á mann",
+      "noteEn": "Holiday set menu, ISK 19,990 per person"
+    },
+    {
+      "date": "2026-12-26",
+      "open": "17:00",
+      "close": "23:00",
+      "label": "Annar í jólum",
+      "labelEn": "Boxing Day"
+    },
+    {
+      "date": "2026-12-31",
+      "open": "17:00",
+      "close": "23:00",
+      "label": "Gamlársdagur",
+      "labelEn": "New Year's Eve",
+      "note": "Hátíðarseðill, 19.990 kr. á mann",
+      "noteEn": "Holiday set menu, ISK 19,990 per person"
+    },
+    {
+      "date": "2027-01-01",
+      "open": "17:00",
+      "close": "23:00",
+      "label": "Nýársdagur",
+      "labelEn": "New Year's Day",
+      "note": "Hátíðarseðill, 19.990 kr. á mann",
+      "noteEn": "Holiday set menu, ISK 19,990 per person"
+    },
+    {
+      "date": "2027-01-02",
+      "open": "15:00",
+      "close": "24:00"
+    },
+    {
+      "date": "2027-01-03",
+      "closed": true
+    },
+    {
+      "date": "2027-01-04",
+      "closed": true
+    },
+    {
+      "date": "2027-01-05",
+      "closed": true
+    },
+    {
+      "date": "2027-01-06",
+      "open": "15:00",
+      "close": "23:00",
+      "label": "Þrettándinn",
+      "labelEn": "Epiphany"
+    }
+  ],
+  "kitchenNote": "Eldhúsið lokar kl. 22 (stundum seinna)",
+  "kitchenNoteEn": "The kitchen closes at 22:00 (sometimes later)",
+  "happyHour": {
+    "when": "Alla daga",
+    "whenEn": "Every day",
+    "whenShortEn": "Every day",
+    "schedule": [
+      {
+        "label": "Mán - þri",
+        "labelEn": "Mon - Tue",
+        "days": [
+          1,
+          2
+        ],
+        "from": "17:00",
+        "to": "18:00"
+      },
+      {
+        "label": "Mið - lau",
+        "labelEn": "Wed - Sat",
+        "days": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "from": "15:00",
+        "to": "17:30"
+      },
+      {
+        "label": "Sunnudag",
+        "labelEn": "Sunday",
+        "days": [
+          0
+        ],
+        "from": "15:00",
+        "to": "18:00"
+      }
+    ],
+    "text": "Tveir réttir að eigin vali fylgja hverri vínflösku.",
+    "textEn": "Two tapas on the house with every bottle of wine.",
+    "prices": [
+      {
+        "name": "Bjór / Beer",
+        "price": "1.000",
+        "nameEn": "Beer"
+      },
+      {
+        "name": "Vín / Wine",
+        "price": "1.500",
+        "nameEn": "Wine"
+      },
+      {
+        "name": "Spritz / Gin & tónik",
+        "price": "1.800",
+        "nameEn": "Spritz / Gin & tonic"
+      }
+    ]
+  },
+  "chefsChoice": {
+    "title": "Brot af því besta",
+    "titleEn": "Chef's choice",
+    "text": "Eldhúsið velur fyrir borðið úr því besta á seðlinum hverju sinni. Einfaldasta leiðin til að smakka sem mest.",
+    "textEn": "Chef's choice, served for the table.",
+    "price": "9.990",
+    "textEnLong": "The kitchen chooses for the table from the best of the menu that day. The easiest way to taste as much as possible."
+  },
+  "featured": [
+    {
+      "name": "Grillaðir padrón",
+      "desc": "Saltað sítrónu mæjó (v)",
+      "nameEn": "Grilled padrón peppers",
+      "descEn": "Salted lemon mayo (v)",
+      "price": "2.250",
+      "photo": "padron"
+    },
+    {
+      "name": "Króketta dagsins",
+      "desc": "2 stk, spyrjið þjóninn",
+      "nameEn": "Croquette of the day",
+      "descEn": "2 pcs, ask your waiter",
+      "price": "1.950",
+      "photo": "kroketta"
+    },
+    {
+      "name": "Kjúklingalifrafrauð",
+      "desc": "Rabarbarasulta, 280 bakarí bagetta",
+      "nameEn": "Chicken liver pâté",
+      "descEn": "Rhubarb jam, 280 bakery baguette",
+      "price": "3.250",
+      "photo": "lifrafraud"
+    },
+    {
+      "name": "Grísakinnar og eyru",
+      "desc": "Pottréttur að hætti Madrídar, stökkt bókhveiti",
+      "nameEn": "Pork cheeks and ears",
+      "descEn": "Madrid-style stew, crispy buckwheat",
+      "price": "4.250",
+      "photo": "grisakinnar"
+    }
+  ],
+  "goodToKnow": [
+    {
+      "id": "bordapantanir",
+      "icon": "clock",
+      "title": "Borðapantanir",
+      "text": "Borðið þitt er frátekið í tvo tíma. Ef þú vilt sitja lengur skaltu láta okkur vita og við gerum okkar besta.",
+      "titleEn": "Booking a table",
+      "textEn": "Your table is reserved for 2 hours. If you'd like to stay longer, let us know and we'll do our best.",
+      "link": "booking",
+      "linkLabel": "Bóka borð",
+      "linkLabelEn": "Book a table"
+    },
+    {
+      "id": "hopar",
+      "icon": "users",
+      "title": "Hópar",
+      "text": "Fyrir hópa stærri en 8 manns skaltu hafa samband beint í síma eða tölvupósti.",
+      "titleEn": "Groups",
+      "textEn": "For groups of more than 8, please contact us directly by phone or email.",
+      "link": "email",
+      "linkLabel": "skreid@skreid.is",
+      "linkLabelEn": "skreid@skreid.is"
+    },
+    {
+      "id": "einkarymi",
+      "icon": "door",
+      "title": "Einkarými",
+      "text": "Lítið og fallegt einkarými á fyrstu hæð, rétt innan við innganginn, fyrir 4 til 8 gesti. Þar berum við fram Brot af því besta: árstíðabundna tapasrétti til að deila og eftirrétt. 9.990 kr. á mann.",
+      "titleEn": "Private room",
+      "textEn": "A small, elegant private room on the first floor, just inside the entrance, for 4 to 8 guests. We serve our ever-changing Chef's Choice there: seasonal tapas to share, followed by dessert. 9.990 kr. per person.",
+      "link": "booking",
+      "linkLabel": "Bóka einkarými",
+      "linkLabelEn": "Book the private room"
+    },
+    {
+      "id": "eldhusbarinn",
+      "icon": "flame",
+      "title": "Eldhúsbarinn",
+      "text": "Okkar útgáfa af borði kokksins. Sæti fremst við passann og þú færð það sem grípur augað úr eldhúsinu, þar til þú hefur fengið nóg. Cava og kaffi innifalið.",
+      "titleEn": "The Kitchen Bar",
+      "textEn": "Our take on a chef's table: a front-row view of the pass and whatever catches your eye from the kitchen. We keep serving until you've had your fill. Cava and coffee included.",
+      "link": "booking",
+      "linkLabel": "Bóka sæti",
+      "linkLabelEn": "Book a seat"
+    },
+    {
+      "id": "barinn",
+      "icon": "glass",
+      "title": "Sæti við barinn",
+      "text": "Sæti við barinn hentar vel fyrir kokteil, vínglas og nokkra létta tapasrétti. Það er líka hægt að bóka.",
+      "titleEn": "Seats at the bar",
+      "textEn": "A seat at the bar is perfect for a cocktail, a glass of wine and a few light tapas. These can be booked too.",
+      "link": "booking",
+      "linkLabel": "Bóka sæti",
+      "linkLabelEn": "Book a seat"
+    },
+    {
+      "id": "mataraedi",
+      "icon": "leaf",
+      "title": "Ofnæmi og mataræði",
+      "text": "Vegan réttir eru merktir (v) og grænmetisréttir (veg) á seðlinum. Láttu okkur endilega vita af ofnæmi.",
+      "titleEn": "Allergies and diets",
+      "textEn": "Vegan dishes are marked (v) and vegetarian dishes (veg) on the menu. Please let us know about any allergies.",
+      "link": "menu",
+      "linkLabel": "Skoða matseðil",
+      "linkLabelEn": "See the menu"
+    }
+  ],
+  "giftcardAmounts": "5.000 - 50.000 kr.",
+  "holidayCard": {
+    "from": "2026-12-23",
+    "to": "2027-01-06",
+    "showFrom": "2026-11-30",
+    "text": "Á aðfangadags-, jóladags-, gamlárs- og nýárskvöld bjóðum við eingöngu upp á fjögurra rétta hátíðarseðil með fordrykk á 19.990 kr. á mann. Vínpörun 9.990 kr.",
+    "textEn": "On Christmas Eve, Christmas Day, New Year's Eve and New Year's Day we serve only a four-course festive tasting menu with a welcome drink, ISK 19,990 per person. Wine pairing ISK 9,990."
+  }
+}

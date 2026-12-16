@@ -1,0 +1,647 @@
+{
+  "intro": "Við mælum með 3-5 réttum á mann.",
+  "introEn": "We recommend 3-5 dishes per person.",
+  "footnote": "(v) vegan · (veg) grænmeti",
+  "footnoteEn": "(v) vegan · (veg) vegetarian",
+  "allergy": "Ertu með ofnæmi? Endilega láttu okkur vita. / Got any food allergies? Please let us know.",
+  "allergyEn": "Any food allergies? Please let us know.",
+  "disclaimer": "Upplýsingar eru birtar með fyrirvara og geta breyst. / Information and prices are subject to change.",
+  "disclaimerEn": "Information and prices are subject to change.",
+  "food": [
+    {
+      "title": "Byrjum hér",
+      "titleEn": "Start here",
+      "items": [
+        {
+          "name": "Súrdeigsbagetta frá 280 bakarí, Arbequina ólífuolía, salt (v)",
+          "en": "Sourdough baguette from 280 bakery, Arbequina olive oil, salt",
+          "price": "650"
+        },
+        {
+          "name": "Mantequilla ólífur í húsmaríneringu & saltaðar möndlur (v)",
+          "en": "Mantequilla olives in our house brine & salted almonds",
+          "price": "1.450"
+        },
+        {
+          "name": "Ostra, breytileg heimalöguð dressing, spyrjið þjóninn",
+          "en": "Oyster, homemade dressing of the day, ask your waiter",
+          "price": "1.650"
+        },
+        {
+          "name": "Pintxo: marineraður þorskur, grænt epli, ansjósa & ólífa á spjóti",
+          "en": "Marinated cod, green apple, anchovy & olive pintxo",
+          "price": "1.200",
+          "limited": true
+        },
+        {
+          "name": "Króketta dagsins (2 stk), spyrjið þjóninn",
+          "en": "Croquette of the day (2 pcs), ask your waiter",
+          "price": "1.950"
+        }
+      ],
+      "translateNames": true
+    },
+    {
+      "title": "Tapas",
+      "titleEn": "Tapas",
+      "items": [
+        {
+          "name": "Iberico skinka, ólífuolía + Manchego kindaostur, hunang, valhnetur",
+          "en": "Iberico ham, olive oil + Manchego, honey, walnuts",
+          "price": "3.500"
+        },
+        {
+          "name": "Grillaðir padrón piprar (smápaprikur), saltað sítrónumæjó (v)",
+          "en": "Grilled padrón peppers, salted lemon mayo",
+          "price": "2.250"
+        },
+        {
+          "name": "Kjúklingalifrafrauð, rabarbarasulta, 280 bakarí bagetta",
+          "en": "Chicken liver pâté, rhubarb, 280 bakery baguette",
+          "price": "3.250"
+        },
+        {
+          "name": "Spænsk tortilla: egg, laukur, kartöflur, aioli, svartur pipar (veg)",
+          "en": "Spanish tortilla: eggs, onion, potatoes, aioli, black pepper",
+          "price": "2.200"
+        },
+        {
+          "name": "Léttreykt nautatunga, kremaðar & steiktar kartöflur, stökkt brauð",
+          "en": "Lightly smoked beef tongue, creamy & fried potatoes, croutons",
+          "price": "3.450"
+        },
+        {
+          "name": "Kolareyktur lambahryggur, piquillo paprikur, hvítlaukur, sítrónubörkur",
+          "en": "Charcoaled fillet of lamb, piquillo peppers, garlic, lemon zest",
+          "price": "3.750"
+        },
+        {
+          "name": "Lúðu-crudo, kanarísk sólberja-mojo, agúrka, jalapeño, radísa",
+          "en": "Halibut crudo, Canarian blackcurrant mojo, jalapeño, cucumber, radish",
+          "price": "3.600"
+        },
+        {
+          "name": "Risarækjur, hvítlaukur, eldpipar, ólífuolía, steinselja, súraldin",
+          "en": "Wild shrimp, garlic, chili, olive oil, parsley, lime",
+          "price": "2.950"
+        },
+        {
+          "name": "Hörpuskel, blómkál, chorizo-pylsa",
+          "en": "Icelandic scallops, cauliflower, chorizo",
+          "price": "2.700",
+          "limited": true
+        }
+      ],
+      "translateNames": true
+    },
+    {
+      "title": "Stærri",
+      "titleEn": "Raciones",
+      "items": [
+        {
+          "name": "Grillað grasker, Romesco-sósa, osturinn Grettir (veg)",
+          "en": "Roasted pumpkin, Romesco sauce, Grettir Icelandic cheese",
+          "price": "3.750"
+        },
+        {
+          "name": "Grísakinnar og eyru í pottrétti að hætti Madrídar, stökkt bókhveiti",
+          "en": "Pork cheeks & ears in a Madrid style stew, crispy buckwheat",
+          "price": "4.250"
+        },
+        {
+          "name": "Saltfiskshnakki (bakkalá), Romesquet-sósa, kúfskel, steinselja",
+          "en": "Salted cod (bacalao), Romesquet sauce, Icelandic cyprine, parsley",
+          "price": "4.450"
+        },
+        {
+          "name": "Hægeldaður & grillaður Iberico grísahnakki, perlulaukur, rófur, sérrísósa",
+          "en": "Iberico pork neck, pearl onion, kohlrabi, sherry sauce",
+          "price": "5.950"
+        },
+        {
+          "name": "Confit lambaöxl, seljurót, rifsber & lambasoðgljái",
+          "en": "Confit Icelandic shoulder of lamb, celeriac, red currants & lamb jus glaze",
+          "price": "4.950",
+          "limited": true
+        },
+        {
+          "name": "Grillað UMI ribeye 300 g, smælki, grænpiparsósa, hliðarsalat",
+          "en": "Grilled UMI ribeye 300 g, potatoes, green pepper sauce, side salad",
+          "price": "9.950"
+        }
+      ],
+      "translateNames": true
+    },
+    {
+      "title": "Eftirréttir",
+      "titleEn": "Postres",
+      "items": [
+        {
+          "name": "Basknesk ostakaka, berjasósa (veg)",
+          "en": "Basque cheesecake, berry coulis",
+          "price": "2.250"
+        },
+        {
+          "name": "Súkkulaðimús, eldpipar, súraldin, ólífuolía, salt (v)",
+          "en": "Chocolate mousse, chili, lime, olive oil, salt",
+          "price": "2.350"
+        },
+        {
+          "name": "Heslihnetukaka, sítrónu- og mangókrapís, graskers- og hvítsúkkulaðikrem",
+          "en": "Hazelnut cake, lemon and mango sorbet, pumpkin and white chocolate ganache",
+          "price": "2.650",
+          "limited": true
+        }
+      ],
+      "translateNames": true
+    }
+  ],
+  "drinks": [
+    {
+      "title": "Bjór á krana",
+      "titleEn": "Beer on tap",
+      "items": [
+        {
+          "name": "Estrella Damm",
+          "en": "Spanish lager",
+          "price": "1.800"
+        },
+        {
+          "name": "Gull Lite",
+          "en": "Light lager",
+          "price": "1.700"
+        },
+        {
+          "name": "Úlfrún",
+          "en": "Session IPA",
+          "price": "1.950"
+        }
+      ]
+    },
+    {
+      "title": "Gin & tónik",
+      "titleEn": "Gin & tonic",
+      "items": [
+        {
+          "name": "Tanqueray",
+          "en": "Lime",
+          "price": "2.400"
+        },
+        {
+          "name": "Gin Mare",
+          "en": "Cucumber, black pepper",
+          "price": "2.500"
+        },
+        {
+          "name": "Himbrimi Old Tom",
+          "en": "Orange peel",
+          "price": "2.600"
+        },
+        {
+          "name": "Gin Mare & Le Tribute Olive Lemonade",
+          "en": "Olive",
+          "price": "2.700"
+        },
+        {
+          "name": "Hendrick's",
+          "en": "Cucumber, black pepper",
+          "price": "2.800"
+        },
+        {
+          "name": "Monkey 47",
+          "en": "Lemon peel",
+          "price": "3.200"
+        }
+      ]
+    },
+    {
+      "title": "Hanastél",
+      "titleEn": "Cocktails",
+      "items": [
+        {
+          "name": "Spanish 75",
+          "en": "Gin Mare, Segura Viudas cava, lemon, simple syrup",
+          "price": "3.000"
+        },
+        {
+          "name": "Marianito",
+          "en": "Sweet vermouth, Tanqueray, Campari, lemon, olive",
+          "price": "2.800"
+        },
+        {
+          "name": "Butano",
+          "en": "Patxaran (Basque liqueur), Campari, Three Cents Mandarin & Bergamot Soda",
+          "price": "2.600"
+        },
+        {
+          "name": "Hermosa daiquiri",
+          "en": "Takamaka dark rum, Vallado white port, cranberry, lime, simple syrup, Angostura",
+          "price": "3.200"
+        },
+        {
+          "name": "Rye not?",
+          "en": "Michter's rye whiskey, sherry, Aperol, orange peel",
+          "price": "3.200"
+        },
+        {
+          "name": "¡Viva la Revolución!",
+          "en": "The Lost Explorer mezcal, Fernet Branca, lime, agave, egg white",
+          "price": "3.200"
+        },
+        {
+          "name": "Negroni",
+          "en": "Gin, sweet vermouth, Campari",
+          "price": "3.000"
+        },
+        {
+          "name": "Espresso martini",
+          "en": "Vodka, espresso, Kahlúa, salt",
+          "price": "3.200"
+        },
+        {
+          "name": "Basil Gimlet",
+          "en": "Gin, lime, simple syrup, basil",
+          "price": "3.200"
+        },
+        {
+          "name": "Mule",
+          "en": "",
+          "price": "2.400"
+        },
+        {
+          "name": "Whiskey sour",
+          "en": "Bourbon, lime/lemon, simple syrup, egg white, Angostura",
+          "price": "3.200"
+        },
+        {
+          "name": "Spritz",
+          "en": "",
+          "price": "2.600"
+        }
+      ]
+    },
+    {
+      "title": "Óáfengt",
+      "titleEn": "Non-alcoholic",
+      "items": [
+        {
+          "name": "Bjór",
+          "en": "Beer",
+          "price": "1.000"
+        },
+        {
+          "name": "Hanastél",
+          "en": "Cocktail",
+          "price": "1.600"
+        },
+        {
+          "name": "Oddbird Rosé freyðivín",
+          "en": "Sparkling rosé, glass / bottle",
+          "price": "1.600 / 5.990"
+        },
+        {
+          "name": "Gos",
+          "en": "Coke, Pepsi Max, Sprite, Appelsín, sódavatn",
+          "price": "650"
+        },
+        {
+          "name": "San Pellegrino",
+          "en": "750 ml mineral water",
+          "price": "1.000"
+        }
+      ],
+      "translateNames": true
+    }
+  ],
+  "wine": [
+    {
+      "title": "Freyðandi",
+      "titleEn": "Sparkling",
+      "items": [
+        {
+          "name": "Segura Viudas Cava Brut",
+          "en": "Catalunya / Spánn",
+          "price": "1.900 / 8.490"
+        },
+        {
+          "name": "Domaine de Savagny Crémant Brut Rosé",
+          "en": "Jura / Frakkland",
+          "price": "9.990"
+        },
+        {
+          "name": "Moillard Crémant Prestige Brut",
+          "en": "2021 / Bourgogne / Frakkland",
+          "price": "10.990"
+        },
+        {
+          "name": "Pépin Pet-Nat",
+          "en": "Alsace / Frakkland",
+          "price": "11.990"
+        },
+        {
+          "name": "Charles Mignon Premium Réserve Brut",
+          "en": "Champagne / Frakkland",
+          "price": "13.990"
+        },
+        {
+          "name": "Laherte Frères Blanc de Blancs Brut Nature",
+          "en": "Champagne / Frakkland",
+          "price": "19.990"
+        },
+        {
+          "name": "Krug Grande Cuvée N.V.",
+          "en": "Champagne / Frakkland",
+          "price": "79.990"
+        }
+      ]
+    },
+    {
+      "title": "Hvítt",
+      "titleEn": "White",
+      "items": [
+        {
+          "name": "Solouro Branco",
+          "en": "Vinho Verde / Portúgal",
+          "price": "1.900 / 8.490"
+        },
+        {
+          "name": "Von Winning WIN WIN Riesling",
+          "en": "Pfalz / Þýskaland",
+          "price": "2.300 / 9.990"
+        },
+        {
+          "name": "Domaine Franck Millet Sancerre",
+          "en": "2024 / Loire / Frakkland",
+          "price": "2.300 / 11.990"
+        },
+        {
+          "name": "Orube Blanco",
+          "en": "2024 / Rioja / Spánn",
+          "price": "8.990"
+        },
+        {
+          "name": "Pian del Griso Pinot Grigio",
+          "en": "2024 / Valdadige / Ítalía",
+          "price": "10.990"
+        },
+        {
+          "name": "Mar de Frades Albariño",
+          "en": "2025 / Rías Baixas / Spánn",
+          "price": "10.990"
+        },
+        {
+          "name": "San Marzano Edda",
+          "en": "2024 / Puglia / Ítalía",
+          "price": "11.590"
+        },
+        {
+          "name": "Nat'Cool Drink Me IVV Branco (1L)",
+          "en": "2024 / Loire / Frakkland",
+          "price": "12.990"
+        },
+        {
+          "name": "Gorka Izagirre G22 Txakolina",
+          "en": "2022 / Baskaland / Spánn",
+          "price": "12.990"
+        },
+        {
+          "name": "Arnaud Baillot Aligoté",
+          "en": "2023 / Bourgogne / Frakkland",
+          "price": "13.990"
+        },
+        {
+          "name": "Maison Champy Chardonnay",
+          "en": "2022 / Bourgogne / Frakkland",
+          "price": "14.990"
+        },
+        {
+          "name": "Terra Vita Vinum Terre De 3 Chenin Blanc",
+          "en": "2024 / Anjou, Loire / Frakkland",
+          "price": "16.990"
+        },
+        {
+          "name": "Vallado Reserva Branco",
+          "en": "2024 / Douro / Portúgal",
+          "price": "17.990"
+        },
+        {
+          "name": "Domaine Laroche Chablis Premier Cru Les Montmains",
+          "en": "2023 / Bourgogne / Frakkland",
+          "price": "18.990"
+        },
+        {
+          "name": "Stéphane Tissot Savagnin Ouillé",
+          "en": "2022 / Jura / Frakkland",
+          "price": "20.990"
+        },
+        {
+          "name": "Bodegas Roda I",
+          "en": "2019 / Rioja / Spánn",
+          "price": "22.900"
+        }
+      ]
+    },
+    {
+      "title": "Gult",
+      "titleEn": "Orange",
+      "items": [
+        {
+          "name": "Azimut Brisat",
+          "en": "2024 / Catalunya / Spánn",
+          "price": "9.990"
+        },
+        {
+          "name": "Judith Beck Koreaa",
+          "en": "2024 / Burgenland / Austurríki",
+          "price": "10.990"
+        },
+        {
+          "name": "Heinrich Muscat Freyheit",
+          "en": "2021 / Burgenland / Austurríki",
+          "price": "13.990"
+        }
+      ]
+    },
+    {
+      "title": "Rósa",
+      "titleEn": "Rosé",
+      "items": [
+        {
+          "name": "Filarino Sangiovese Rosé",
+          "en": "Emilia-Romagna / Ítalía",
+          "price": "1.900 / 8.490"
+        },
+        {
+          "name": "Hito Rosado Tempranillo",
+          "en": "2023 / Ribera del Duero / Spánn",
+          "price": "9.990"
+        },
+        {
+          "name": "Miraval",
+          "en": "2025 / Côtes de Provence / Frakkland",
+          "price": "12.990"
+        }
+      ]
+    },
+    {
+      "title": "Rautt",
+      "titleEn": "Red",
+      "items": [
+        {
+          "name": "Altanza Crianza",
+          "en": "2021 / Rioja / Spánn",
+          "price": "1.900 / 8.490"
+        },
+        {
+          "name": "Domaine de Chapitre Beaujolais Villages",
+          "en": "2024 / Beaujolais / Frakkland",
+          "price": "2.300 / 9.990"
+        },
+        {
+          "name": "Michel & Stéphane Ogier Le Temps est Venu",
+          "en": "2022 / Côtes du Rhône / Frakkland",
+          "price": "10.590"
+        },
+        {
+          "name": "Puszta Libre! Claus Preisinger",
+          "en": "2025 / Burgenland / Austurríki",
+          "price": "10.990"
+        },
+        {
+          "name": "Nizza DOCG Barbera",
+          "en": "2019 / Piemonte / Ítalía",
+          "price": "2.500 / 11.490"
+        },
+        {
+          "name": "Nat'Cool Tinto (1L)",
+          "en": "2021 / Dão / Portúgal",
+          "price": "11.990"
+        },
+        {
+          "name": "Bodegas Roda Sela",
+          "en": "2023 / Rioja / Spánn",
+          "price": "12.990"
+        },
+        {
+          "name": "Cepa 21 Tempranillo",
+          "en": "2022 / Ribera del Duero / Spánn",
+          "price": "2.900 / 13.990"
+        },
+        {
+          "name": "Vinyes Domènech Boig per Tu",
+          "en": "2022 / Montsant / Spánn",
+          "price": "14.990"
+        },
+        {
+          "name": "Nicolas Potel Pinot Noir",
+          "en": "2022 / Bourgogne / Frakkland",
+          "price": "15.990"
+        },
+        {
+          "name": "Enzo Bartoli Barolo DOCG",
+          "en": "2021 / Piemonte / Ítalía",
+          "price": "15.990"
+        },
+        {
+          "name": "Viña Ardanza Reserva",
+          "en": "2019 / Rioja / Spánn",
+          "price": "16.990"
+        },
+        {
+          "name": "Protos 27",
+          "en": "2021 / Ribera del Duero / Spánn",
+          "price": "16.990"
+        },
+        {
+          "name": "Cruz de Alba Crianza",
+          "en": "2022 / Ribera del Duero / Spánn",
+          "price": "17.490"
+        },
+        {
+          "name": "Villa al Cortile Brunello di Montalcino",
+          "en": "2019 / Toscana / Ítalía",
+          "price": "18.990"
+        },
+        {
+          "name": "Stéphane Tissot DD",
+          "en": "2022 / Jura / Frakkland",
+          "price": "19.990"
+        },
+        {
+          "name": "Álvaro Palacios Les Terrasses Priorat",
+          "en": "2021 / Catalunya / Spánn",
+          "price": "19.990"
+        },
+        {
+          "name": "Enzo Bartoli Barbera DOCG Magnum (1,5L)",
+          "en": "2019 / Piemonte / Ítalía",
+          "price": "20.990"
+        },
+        {
+          "name": "Château Cantemerle Haut-Médoc Grand Cru Classé",
+          "en": "2017 / Bordeaux / Frakkland",
+          "price": "21.990"
+        },
+        {
+          "name": "Bodega Numanthia",
+          "en": "2018 / Toro / Spánn",
+          "price": "22.990"
+        },
+        {
+          "name": "Oddero Barolo",
+          "en": "2018 / Piemonte / Ítalía",
+          "price": "23.990"
+        },
+        {
+          "name": "Humbert Gevrey-Chambertin Vieilles Vignes",
+          "en": "2022 / Bourgogne / Frakkland",
+          "price": "28.990"
+        },
+        {
+          "name": "Finca Los Hoyales Cruz de Alba",
+          "en": "2017 / Ribera del Duero / Spánn",
+          "price": "29.990"
+        },
+        {
+          "name": "Viña Ardanza Reserva Magnum (1,5L)",
+          "en": "2019 / Rioja / Spánn",
+          "price": "32.990"
+        },
+        {
+          "name": "La Rioja Alta Gran Reserva 890",
+          "en": "2019 / Rioja / Spánn",
+          "price": "49.990"
+        }
+      ]
+    },
+    {
+      "title": "Sætvín & styrkt vín",
+      "titleEn": "Sweet & fortified",
+      "items": [
+        {
+          "name": "Château Bastor-Lamontagne Sauternes (375 ml)",
+          "en": "Bordeaux / Frakkland",
+          "price": "9.990"
+        },
+        {
+          "name": "Quinta do Vallado Porto LBV (45 ml)",
+          "en": "2019 / Douro / Portúgal",
+          "price": "1.690"
+        },
+        {
+          "name": "Quinta do Vallado Porto Branco (45 ml)",
+          "en": "Douro / Portúgal",
+          "price": "1.890"
+        },
+        {
+          "name": "Osborne Sherry Golden (45 ml)",
+          "en": "Jerez / Spánn",
+          "price": "1.690"
+        }
+      ]
+    }
+  ],
+  "wineNote": "Verð á glasi / flösku. Price per glass / bottle.",
+  "wineNoteEn": "Prices per glass / bottle.",
+  "_limitedHelp": "Items with \"limited\": true get a small 'Aðeins um jólin / Christmas only' tag. Remove the flag (or the item) when it goes off the menu."
+}

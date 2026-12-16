@@ -1,0 +1,64 @@
+---
+// Front-page card: Christmas and New Year opening hours, from site.specialDays between
+// site.holidayCard.from and .to. Shown from holidayCard.showFrom until .to, then removes itself.
+import site from '../data/site.json';
+import { paths, type Lang } from '../i18n';
+const { lang = 'is' } = Astro.props as { lang?: Lang };
+const en = lang === 'en';
+const c = site.holidayCard;
+const booking = en ? site.links.bookingEn : site.links.booking;
+const DAY = { is: ['Sun', 'Mán', 'Þri', 'Mið', 'Fim', 'Fös', 'Lau'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
+const MON = { is: ['jan.', 'feb.', 'mars', 'apr.', 'maí', 'júní', 'júlí', 'ág.', 'sept.', 'okt.', 'nóv.', 'des.'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
+const f = (x?: string) => (x || '').replace(':00', '');
+const days = (site.specialDays as { date: string; closed?: boolean; open?: string; close?: string; label?: string; labelEn?: string; note?: string; noteEn?: string }[])
+  .filter((d) => d.date >= c.from && d.date <= c.to)
+  .sort((a, b) => a.date.localeCompare(b.date))
+  .map((d) => {
+    const dt = new Date(d.date + 'T12:00:00Z');
+    const n = dt.getUTCDate(), m = dt.getUTCMonth(), w = dt.getUTCDay();
+    return {
+      when: en ? `${DAY.en[w]} ${n} ${MON.en[m]}` : `${DAY.is[w]} ${n}. ${MON.is[m]}`,
+      name: en ? d.labelEn || d.label : d.label,
+      hours: d.closed || !d.open ? (en ? 'Closed' : 'Lokað') : `${f(d.open)} - ${f(d.close)}`,
+      closed: !!d.closed,
+      note: en ? d.noteEn || d.note : d.note,
+    };
+  });
+const live = c.to >= new Date().toISOString().slice(0, 10);
+---
+{live && days.length > 0 && (
+  <section class="wrap hol" id={en ? 'holiday-hours' : 'jolaopnun'} data-from={c.showFrom} data-to={c.to}>
+    <div class="hol-head">
+      <p class="eyebrow">{en ? 'Christmas & New Year' : 'Jól og áramót'}</p>
+      <h2 class="h2">{en ? 'Holiday opening hours' : 'Jólaopnun Skreiðar'}</h2>
+      <p class="hol-p">{en ? c.textEn : c.text}</p>
+      <div class="btn-row hol-btns"><a class="btn btn-primary" href={booking}>{en ? 'Book a table' : 'Bóka borð'}</a><a class="btn" href={paths[lang].holiday}>{en ? 'See the holiday menu' : 'Sjá hátíðarseðilinn'}</a></div>
+    </div>
+    <dl class="hol-list">
+      {days.map((d) => (
+        <div class={d.closed ? 'is-closed' : ''}>
+          <dt><b>{d.when}</b>{d.name && <span class="hol-name"> · {d.name}</span>}{d.note && <span class="hol-note">{d.note}</span>}</dt>
+          <dd>{d.hours}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+<script is:inline>
+  (function () { var d = new Date().toISOString().slice(0, 10);
+    document.querySelectorAll('.hol[data-to]').forEach(function (el) { if (d < el.dataset.from || d > el.dataset.to) el.remove(); }); })();
+</script>
+<style>
+  .hol { padding-top: 120px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: start; }
+  .hol-head .h2 { margin-top: 14px; }
+  .hol-p { margin-top: 18px; font-size: 18px; color: var(--ink-2, var(--ink)); max-width: 460px; }
+  .hol-btns { margin-top: 24px; }
+  .hol-list { margin: 0; border-top: 2px solid var(--accent); }
+  .hol-list div { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .hol-list dt b { font-weight: 600; }
+  .hol-name { color: var(--muted); }
+  .hol-note { display: block; font-size: 14px; color: var(--accent); margin-top: 2px; }
+  .hol-list dd { margin: 0; white-space: nowrap; font-family: var(--serif); font-size: 20px; }
+  .hol-list .is-closed dd { color: var(--muted); }
+  @media (max-width: 760px) { .hol { padding-top: 64px; grid-template-columns: 1fr; gap: 20px; } .hol-list dd { font-size: 18px; } }
+</style>

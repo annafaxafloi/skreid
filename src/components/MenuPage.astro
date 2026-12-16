@@ -1,0 +1,233 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import HappyHourTimes from './HappyHourTimes.astro';
+import menu from '../data/menu.json';
+import site from '../data/site.json';
+import xmas from '../data/christmas.json';
+import { menuSchema, breadcrumbs } from '../lib/schema';
+import { t, paths, type Lang } from '../i18n';
+
+const { lang = 'is' } = Astro.props as { lang?: Lang };
+const s = t(lang);
+const en = lang === 'en';
+const xmasLive = xmas.end >= new Date().toISOString().slice(0, 10);
+const booking = en ? site.links.bookingEn : site.links.booking;
+
+type Item = { name: string; en: string; price: string; limited?: boolean };
+type Section = { title: string; titleEn: string; items: Item[]; translateNames?: boolean };
+
+/** On the English site, dishes show English first with the Icelandic name underneath. */
+const marks = (name: string) => (name.match(/\s*(\((?:v|veg)\)|\*)/g) || []).join('');
+const clean = (name: string) => name.replace(/\s*(\((?:v|veg)\)|\*)/g, '').trim();
+const countries: Record<string, string> = { 'Spánn': 'Spain', 'Frakkland': 'France', 'Frakkaland': 'France', 'Ítalía': 'Italy', 'Portúgal': 'Portugal', 'Þýskaland': 'Germany', 'Austurríki': 'Austria', 'Baskaland': 'Basque Country' };
+const translateRegion = (x: string) => (en ? x.replace(/[A-Za-zÁÉÍÓÚÝÞÆÖÐáéíóúýþæöð]+/g, (w) => countries[w] ?? w) : x);
+function lines(it: Item, sec: Section) {
+  if (!en || !sec.translateNames || !it.en) return { main: it.name, sub: translateRegion(it.en), subLang: sec.translateNames && !en ? 'en' : undefined };
+  return { main: `${it.en}${marks(it.name)}`, sub: clean(it.name), subLang: 'is' };
+}
+
+const tabs = [
+  { id: 'matur', label: s.tabs.food, sections: menu.food as Section[] },
+  { id: 'drykkir', label: s.tabs.drinks, sections: menu.drinks as Section[] },
+  { id: 'vin', label: s.tabs.wine, sections: menu.wine as Section[], note: en ? menu.wineNoteEn : menu.wineNote },
+];
+
+const title = en ? 'Menu' : 'Matseðill / Menu';
+const description = en
+  ? 'Skreið menu: Basque-inspired tapas, cocktails and the full wine list with prices. Laugavegur 4, Reykjavík.'
+  : 'Matseðill Skreiðar: tapas undir baskneskum áhrifum, kokteilar og vínlisti með verðum. Skreið menu: Basque-inspired tapas, cocktails and full wine list with prices.';
+const crumbs = en
+  ? [{ name: 'Skreið', path: paths.en.home }, { name: 'Menu', path: paths.en.menu }]
+  : [{ name: 'Skreið', path: paths.is.home }, { name: 'Matseðill', path: paths.is.menu }];
+---
+<Base lang={lang} title={title} description={description} schema={[menuSchema(), breadcrumbs(crumbs)]}>
+  <section class="wrap head">
+    <div>
+      <h1 class="menu-h">{s.menuTitle}</h1>
+      <p class="lead" style="margin-top: 16px">{en ? menu.introEn : menu.intro}</p>
+      {!en && <p class="en" lang="en">{menu.introEn}</p>}
+    </div>
+    <div class="tabs" role="tablist" aria-label={s.menuTabs}>
+      {tabs.map((tb, i) => (
+        <button role="tab" id={`tab-${tb.id}`} aria-controls={tb.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={tb.id}>{tb.label}</button>
+      ))}
+    </div>
+  </section>
+
+  {xmasLive && (
+    <div class="wrap xstrip-wrap" data-until={xmas.end}>
+      <a class="xstrip" href={paths[lang].xmas}>
+        <Photo name="jol-dessert" alt="" class="xstrip-photo" sizes="120px" widths={[120, 240]} />
+        <span class="xstrip-text">
+          <span class="xstrip-eye">{en ? 'Christmas 2026' : 'Jól 2026'}</span>
+          <span class="xstrip-h">{en ? 'Try our Christmas menu' : 'Prófaðu jólaseðilinn'}</span>
+          <span class="xstrip-p">{xmas.price} kr. {en ? 'per person' : 'á mann'} · {en ? 'wine pairing' : 'vínpörun'} {xmas.pairing} kr.</span>
+        </span>
+        <span class="xstrip-go">{en ? 'See the menu' : 'Sjá seðilinn'} →</span>
+      </a>
+    </div>
+  )}
+
+  <div class="wrap">
+    <Photo name="crudo" alt={s.menuPhotoAlt} label="Mynd vantar: crudo.jpg" tone="#6E1F1B" class="menu-photo" sizes="(max-width: 760px) 100vw, 1240px" widths={[600, 1000, 1400, 2000]} position="center 50%" />
+  </div>
+
+  <div class="wrap layout">
+    <div class="lists">
+      {tabs.map((tb) => (
+        <div id={tb.id} role="tabpanel" aria-labelledby={`tab-${tb.id}`} class="panel" data-panel>
+          <h2 class="sr-only">{tb.label}</h2>
+          {tb.note && <p class="panel-note">{tb.note}</p>}
+          {tb.sections.map((sec) => (
+            <section class="msec">
+              <div class="msec-head">
+                <h3>{en ? sec.titleEn : sec.title}</h3>
+                {sec.titleEn !== sec.title && <p lang={en ? 'is' : 'en'}>{en ? sec.title : sec.titleEn}</p>}
+              </div>
+              <ul>
+                {sec.items.map((it) => {
+                  const l = lines(it, sec);
+                  return (
+                    <li>
+                      <div>
+                        <p class="it-name">{l.main}{it.limited && <a class="it-tag" href={paths[lang].xmas}>{en ? 'Christmas only' : 'Aðeins um jólin'}</a>}</p>
+                        {l.sub && <p class="it-en" lang={l.subLang}>{l.sub}</p>}
+                      </div>
+                      {it.price && <span class="it-price">{it.price}</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+          {tb.id === 'matur' && (
+            <section class="chef-bar">
+              <div>
+                <h3>{en ? site.chefsChoice.titleEn : site.chefsChoice.title}</h3>
+                <p class="en" style="color:#BFB2A3">{en ? site.chefsChoice.title : s.chefBarSub}</p>
+              </div>
+              <p class="chef-bar-price">{site.chefsChoice.price} <span>{s.perPersonShort}</span></p>
+            </section>
+          )}
+        </div>
+      ))}
+      <p class="fine">
+        {en ? menu.allergyEn : menu.allergy}<br />
+        {en ? menu.footnoteEn : menu.footnote}<br />
+        {en ? menu.disclaimerEn : menu.disclaimer}<br />
+        {en ? 'Prices in Icelandic krónur (ISK).' : 'Verð í íslenskum krónum.'}
+      </p>
+    </div>
+
+    <aside class="hh-box" aria-label={s.hhPanel}>
+      <p class="eyebrow" style="color: var(--accent-soft); margin-bottom: 12px">{s.hhEyebrow}</p>
+      <p class="hh-when">{en ? site.happyHour.whenShortEn : site.happyHour.when}</p>
+      <HappyHourTimes lang={lang} class="hh-times-col" />
+      <p style="margin-top: 16px">{en ? site.happyHour.textEn : site.happyHour.text}</p>
+      {!en && <p class="en" lang="en" style="color: var(--accent-soft)">{site.happyHour.textEn}</p>}
+      <dl class="prices" style="margin-top: 20px">
+        {site.happyHour.prices.map((pr) => <div><dt>{en ? pr.nameEn : pr.name}</dt><dd>{pr.price}</dd></div>)}
+      </dl>
+      <a class="btn btn-sm hh-btn" href={booking}>{s.book}</a>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  { const d = new Date().toISOString().slice(0, 10); document.querySelectorAll<HTMLElement>('.xstrip-wrap[data-until]').forEach((el) => { if (el.dataset.until! < d) el.remove(); }); }
+</script>
+
+<style>
+  .xstrip-wrap { margin-bottom: 28px; }
+  .xstrip { display: flex; align-items: center; gap: 22px; background: var(--accent); color: #FFF3E6; border-radius: var(--radius); overflow: hidden; text-decoration: none; padding-right: 28px; }
+  .xstrip:hover { color: #FFF3E6; background: var(--accent-dark); }
+  .xstrip :global(.xstrip-photo) { width: 120px; height: 96px; flex-shrink: 0; border-radius: 0; }
+  .xstrip-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; padding: 12px 0; }
+  .xstrip-eye { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-soft); font-weight: 600; }
+  .xstrip-h { font-family: var(--serif); font-size: 26px; line-height: 1.15; }
+  .xstrip-p { font-size: 14px; color: #F3E6D6; }
+  .xstrip-go { font-weight: 500; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 760px) { .xstrip { gap: 14px; padding-right: 16px; } .xstrip :global(.xstrip-photo) { width: 88px; height: 104px; } .xstrip-h { font-size: 21px; } .xstrip-go { display: none; } }
+
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; padding-top: 72px; padding-bottom: 40px; }
+  .menu-h { font-size: clamp(56px, 7vw, 104px); line-height: 1; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tabs button { font: 500 15px var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 999px; padding: 0 22px; min-height: 44px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+
+  .wrap :global(.menu-photo) { height: 360px; margin-bottom: 8px; }
+  .layout { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; padding-bottom: 96px; }
+  .lists { flex: 999 1 620px; min-width: 0; }
+  .panel-note { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .msec { display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 44px 0; border-top: 1px solid var(--ink); }
+  .msec-head { flex: 1 1 200px; min-width: 0; }
+  .msec-head h3 { font-size: 32px; line-height: 1.1; }
+  :global(html.js:not(.tabs-ready)) [data-panel]:not(:first-of-type) { display: none; }
+  .msec-head p { margin-top: 6px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .msec ul { flex: 3 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+  .msec li { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+  .it-name { font-size: 17px; line-height: 1.45; font-weight: 500; }
+  .it-en { margin-top: 3px; font-family: var(--serif); font-style: italic; font-size: 16px; line-height: 1.45; color: var(--muted); }
+  .it-tag { display: inline-block; margin-left: 10px; vertical-align: 3px; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: #FFF3E6; font-family: var(--sans, inherit); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+  .it-tag:hover { background: var(--accent-dark); color: #FFF3E6; }
+  .it-price { flex: none; font-family: var(--serif); font-size: 20px; white-space: nowrap; }
+
+  .chef-bar { margin-top: 8px; background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 40px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .chef-bar h3 { font-size: 34px; }
+  .chef-bar-price { font-family: var(--serif); font-size: 40px; }
+  .chef-bar-price span { font: 16px var(--sans); color: #BFB2A3; }
+  .fine { margin-top: 32px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+
+  .hh-box { flex: 1 1 320px; min-width: 0; position: sticky; top: 96px; background: var(--accent); color: #FFF3E6; border-radius: var(--radius); padding: 36px 32px; }
+  .hh-when { font-family: var(--serif); font-size: 40px; line-height: 1.05; }
+  .hh-box .prices dd { font-size: 20px; }
+  .hh-box :global(.hh-times-col) { flex-direction: column; gap: 6px; font-size: 16px; }
+  .hh-box :global(.hh-times-col div) { justify-content: space-between; }
+  .hh-btn { margin-top: 20px; border-color: #FFF3E6; color: #FFF3E6; }
+  .hh-btn:hover { background: #FFF3E6; color: var(--accent); }
+
+  @media (max-width: 760px) {
+    .head { padding-top: 40px; padding-bottom: 24px; }
+    .tabs { width: 100%; }
+    .tabs button { flex: 1 1 auto; padding: 0 14px; font-size: 14px; }
+    .wrap :global(.menu-photo) { height: 220px; }
+    .layout { gap: 32px; flex-direction: column-reverse; padding-bottom: 56px; }
+    .lists, .hh-box { flex-basis: auto; width: 100%; }
+    .hh-box { position: static; padding: 28px 24px; }
+    .msec { padding: 32px 0; }
+    .msec-head h3 { font-size: 28px; }
+    .chef-bar { padding: 28px 24px; }
+  }
+</style>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel]'));
+  const show = (id: string, focus = false) => {
+    tabs.forEach((tb) => {
+      const on = tb.dataset.tab === id;
+      tb.setAttribute('aria-selected', String(on));
+      tb.tabIndex = on ? 0 : -1;
+      if (on && focus) tb.focus();
+    });
+    panels.forEach((p) => (p.hidden = p.id !== id));
+    history.replaceState(null, '', `#${id}`);
+  };
+  tabs.forEach((tb, i) => {
+    tb.addEventListener('click', () => show(tb.dataset.tab!));
+    tb.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      show(next.dataset.tab!, true);
+    });
+  });
+  // All lists are in the HTML so search engines and AI tools can read them; hide the inactive ones here.
+  const fromHash = location.hash.slice(1);
+  const start = panels.some((p) => p.id === fromHash) ? fromHash : panels[0]?.id;
+  if (start) {
+    panels.forEach((p) => (p.hidden = p.id !== start));
+    tabs.forEach((tb) => { const on = tb.dataset.tab === start; tb.setAttribute('aria-selected', String(on)); tb.tabIndex = on ? 0 : -1; });
+  }
+  document.documentElement.classList.add('tabs-ready');
+</script>

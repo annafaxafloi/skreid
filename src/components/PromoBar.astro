@@ -1,0 +1,31 @@
+---
+// Promo bar above the header. Each promo shows from `from` to `to` (Reykjavík = UTC), checked in
+// the visitor's browser, so it appears and disappears by itself without a rebuild. First match wins.
+import site from '../data/site.json';
+import brunch from '../data/brunch.json';
+import holiday from '../data/holiday.json';
+import { paths } from '../i18n';
+interface Props { lang?: 'is' | 'en' }
+const { lang = 'is' } = Astro.props;
+const en = lang === 'en';
+const promos = [
+  { from: '2026-12-09', to: holiday.end, href: paths[lang].holiday, ext: false,
+    text: en ? `Holiday menu on Christmas & New Year: ISK ${holiday.priceEn}. See the menu` : `Hátíðarseðill um jól og áramót: ${holiday.price} kr. Sjá seðilinn` },
+  { from: brunch.start, to: brunch.end, href: paths[lang].brunch, ext: false,
+    text: en ? `Christmas brunch pop-up: ${brunch.datesShortEn}. Book a table` : `Jólabrunch pop-up: ${brunch.datesShort}. Bókaðu borð` },
+  { from: '2026-11-27', to: '2026-11-27', href: en ? site.links.giftcardEn : site.links.giftcard, ext: true,
+    text: en ? 'Black Friday: 25% off gift cards, today only' : 'Black Friday: 25% afsláttur af gjafabréfum, aðeins í dag' },
+];
+---
+{promos.map((p) => (
+  <a class="promo" href={p.href} target={p.ext ? '_blank' : undefined} rel={p.ext ? 'noopener' : undefined} data-from={p.from} data-to={p.to} hidden>{p.text} <span aria-hidden="true">→</span></a>
+))}
+<script is:inline>
+  (function () { var d = new Date().toISOString().slice(0, 10), shown = false;
+    document.querySelectorAll('.promo[data-from]').forEach(function (el) {
+      if (!shown && el.dataset.from <= d && d <= el.dataset.to && el.getAttribute('href') !== location.pathname) { el.hidden = false; shown = true; } else el.remove(); }); })();
+</script>
+<style>
+  .promo { display: block; text-align: center; padding: 10px 20px; background: var(--accent); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+  .promo:hover { text-decoration: underline; color: var(--paper); }
+</style>

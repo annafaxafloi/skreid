@@ -1,0 +1,35 @@
+---
+/** Shows today's opening hours, worked out in the visitor's browser (Reykjavík time). */
+import site from '../data/site.json';
+import { t, type Lang } from '../i18n';
+const { class: cls = '', lang = 'is' } = Astro.props as { class?: string; lang?: Lang };
+const s = t(lang);
+---
+<div class={`today ${cls}`} data-hours={JSON.stringify(site.hours)} data-special={JSON.stringify(site.specialDays)} data-lang={lang} data-closed={s.closedToday}>
+  <p class="today-label">{s.openToday}</p>
+  <p class="today-time">{site.hours[0].open} - {site.hours[0].close}</p>
+  <p class="today-note">{s.kitchenCloses}</p>
+</div>
+
+<style>
+  .today { background: var(--ink); color: var(--paper); padding: 22px 26px; border-radius: var(--radius); }
+  .today-label { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .today-time { font-family: var(--serif); font-size: 30px; line-height: 1.1; }
+  .today-note { font-size: 14px; color: #BFB2A3; margin-top: 4px; }
+</style>
+
+<script>
+  import { hoursToday } from '../lib/special';
+  document.querySelectorAll<HTMLElement>('.today[data-hours]').forEach((el) => {
+    const h = hoursToday(JSON.parse(el.dataset.hours || '[]'), JSON.parse(el.dataset.special || '[]'));
+    const time = el.querySelector('.today-time');
+    const note = el.querySelector<HTMLElement>('.today-note');
+    if (time) time.textContent = h.closed ? el.dataset.closed || '' : `${h.open} - ${h.close}`;
+    const lbl = h.special && (el.dataset.lang === 'en' ? h.special.labelEn || h.special.label : h.special.label);
+    const label = el.querySelector<HTMLElement>('.today-label');
+    if (label && h.closed) label.hidden = true;
+    const extra = h.special && (el.dataset.lang === 'en' ? h.special.noteEn || h.special.note : h.special.note);
+    if (note && lbl) note.textContent = extra ? `${lbl}. ${extra}` : lbl;
+    else if (note && h.closed) note.hidden = true;
+  });
+</script>

@@ -1,0 +1,36 @@
+# Skreið, skreid.is
+# Everyone is welcome: search engines and AI assistants alike.
+# A restaurant wants to be found, so nothing is blocked.
+
+User-agent: *
+Allow: /
+
+# AI crawlers, listed explicitly so it's clear they're allowed
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://skreid.is/sitemap.xml

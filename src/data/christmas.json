@@ -1,0 +1,30 @@
+{
+  "_help": "Christmas menu on /jol/. Shown on the home page and in the menu bar from 'start' to 'end', then it disappears by itself (the /jol/ page stays but says the menu has ended).",
+  "start": "2026-11-20",
+  "end": "2026-12-23",
+  "title": "Jólaseðill", "titleEn": "Christmas menu",
+  "price": "12.990", "pairing": "8.990",
+  "minGuests": "Fyrir að lágmarki tvo", "minGuestsEn": "For a minimum of two",
+  "preDrinks": [
+    { "name": "Freyðivín", "nameEn": "Cava", "desc": "Segura Viudas Brut, Catalunya", "price": "1.900" },
+    { "name": "Marianito", "nameEn": "Marianito", "desc": "MUZ vermouth, gin, Campari, Angostura Bitter", "price": "3.000" },
+    { "name": "Kampavín", "nameEn": "Champagne", "desc": "Billecart Salmon Brut Réserve", "price": "3.500" }
+  ],
+  "oyster": { "name": "Ostra", "nameEn": "Oyster", "desc": "Appelsínu- og chipotle-graníta", "descEn": "Orange and chipotle granita", "price": "1.500 stk.", "priceEn": "1.500 each" },
+  "courses": [
+    { "wine": "Uixar Txakoli, Basque", "dishes": [
+      { "is": "Marineraður þorskur, grænt epli, ansjósa & ólífa", "en": "Marinated Icelandic cod, green apple, anchovy & olive" },
+      { "is": "Beitukóngur (sæsnigill) & stökkar kartöfluflögur", "en": "Common whelk (sea snail) & crispy potato chips" }
+    ]},
+    { "wine": "Orube Blanco, Rioja", "dishes": [
+      { "is": "Hörpuskel, blómkál & chorizo-pylsa", "en": "Icelandic scallops, cauliflower & chorizo" },
+      { "is": "Bakaður karfi, sveppir, kremaðar hvítar garðbaunir, sítrónublóðberg & kastaníukrem", "en": "Baked redfish, mushrooms, creamy cannellini beans, lemon thyme & chestnut purée" }
+    ]},
+    { "wine": "Cruz de Alba Crianza, Ribera del Duero", "dishes": [
+      { "is": "Confit lambaöxl, seljurót, rifsber & lambasoðgljái", "en": "Confit Icelandic shoulder of lamb, celeriac, red currants & lamb au jus" }
+    ]},
+    { "wine": "Quinta do Vallado, 10y White Porto, Douro", "dishes": [
+      { "is": "Heslihnetukaka, sítrónu- og mangókrapís, graskers- og hvítsúkkulaðikrem", "en": "Hazelnut cake, lemon and mango sorbet, pumpkin and white chocolate ganache" }
+    ]}
+  ]
+}

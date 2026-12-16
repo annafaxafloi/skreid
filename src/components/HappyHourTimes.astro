@@ -1,0 +1,19 @@
+---
+/** Happy hour times per day. Edit happyHour.schedule in src/data/site.json. */
+import site from '../data/site.json';
+import type { Lang } from '../i18n';
+const { lang = 'is', class: cls = '' } = Astro.props as { lang?: Lang; class?: string };
+const en = lang === 'en';
+---
+<dl class={`hh-times ${cls}`}>
+  {site.happyHour.schedule.map((r) => (
+    <div><dt>{en ? r.labelEn : r.label}</dt><dd>{r.from} - {r.to}</dd></div>
+  ))}
+</dl>
+
+<style>
+  .hh-times { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 17px; }
+  .hh-times div { display: flex; gap: 10px; }
+  .hh-times dt { opacity: .8; }
+  .hh-times dd { margin: 0; font-weight: 500; }
+</style>

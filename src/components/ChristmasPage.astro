@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import site from '../data/site.json';
+import x from '../data/christmas.json';
+import { t, paths, type Lang } from '../i18n';
+import { breadcrumbs, SITE_URL } from '../lib/schema';
+
+const { lang = 'is' } = Astro.props as { lang?: Lang };
+const s = t(lang);
+const en = lang === 'en';
+const p = paths[lang];
+const booking = en ? site.links.bookingEn : site.links.booking;
+const l = (is: string, e: string) => (en ? e : is);
+const ended = x.end < new Date().toISOString().slice(0, 10);
+
+const menuSchema = {
+  '@type': 'Menu',
+  '@id': `${SITE_URL}/jol/#menu`,
+  name: 'Jólaseðill Skreiðar / Skreið Christmas menu',
+  url: `${SITE_URL}${p.xmas}`,
+  description: `${x.minGuestsEn}. ${x.price} ISK per person, wine pairing ${x.pairing} ISK.`,
+  offers: { '@type': 'Offer', price: Number(x.price.replace(/\D/g, '')), priceCurrency: 'ISK', validFrom: x.start, validThrough: x.end },
+  hasMenuSection: x.courses.map((c, i) => ({ '@type': 'MenuSection', name: `${i + 1}`, hasMenuItem: c.dishes.map((d) => ({ '@type': 'MenuItem', name: d.is, description: d.en })) })),
+};
+---
+<Base lang={lang} title={l('Jólaseðill 2026', 'Christmas menu 2026')} description={l(`Jólaseðill Skreiðar: fimm rétta baskneskur jólaseðill fyrir ${x.price} kr. á mann, vínpörun ${x.pairing} kr. Bókaðu borð á Laugavegi 4.`, `Skreið's Christmas menu: a Basque-inspired Christmas set menu for ISK ${x.price} per person, wine pairing ISK ${x.pairing}. Book a table at Laugavegur 4.`)} schema={[menuSchema, breadcrumbs([{ name: 'Skreið', path: p.home }, { name: l('Jólaseðill', 'Christmas menu'), path: p.xmas }])]}>
+  <section class="wrap xhero">
+    <div class="xhero-text">
+      <p class="eyebrow">{l('Jól 2026', 'Christmas 2026')} · {site.address.street}</p>
+      <h1 class="xh1">{l('Jólaseðill', 'Christmas menu')}</h1>
+      {ended
+        ? <p class="lead">{l('Jólaseðillinn er liðinn í ár. Takk fyrir komuna og sjáumst um næstu jól!', "This year's Christmas menu has ended. Thank you, and see you next Christmas!")}</p>
+        : <p class="lead">{l('Baskneskur jólaseðill með íslensku hráefni. Þorskur, hörpuskel, karfi, lambaöxl og heslihnetukaka.', 'A Basque-style Christmas menu with Icelandic produce: cod, scallops, redfish, lamb shoulder and hazelnut cake.')}</p>}
+      {!ended && <p class="xprice"><b>{x.price} kr.</b> {l('á mann', 'per person')} · {l('vínpörun', 'wine pairing')} {x.pairing} kr.</p>}
+      {!ended && <div class="btn-row xbtns"><a class="btn btn-primary" href={booking}>{s.book}</a><a class="btn" href="#sedill">{l('Sjá seðilinn', 'See the menu')}</a></div>}
+    </div>
+    <Photo name="jol-hero" alt={l('Jólaréttir á borði við veggteppið á Skreið, með greni, berjum og ljósum', "Christmas dishes on a table by the tapestry at Skreið, with pine, berries and fairy lights")} eager class="xhero-photo" sizes="(max-width: 760px) 100vw, 50vw" widths={[480, 800, 1152]} position="center 50%" />
+  </section>
+
+  <section id="sedill" class="wrap section xmenu">
+    <div class="prices-top">
+      <div><span>{l('Matseðill', 'Menu')}</span><b>{x.price} kr.</b></div>
+      <div><span>{l('Vínpörun', 'Wine pairing')}</span><b>{x.pairing} kr.</b></div>
+      <p>{en ? x.minGuestsEn : x.minGuests}{l('. Verð á mann.', '. Prices per person.')}</p>
+    </div>
+
+    <ol class="courses">
+      {x.courses.map((c) => (
+        <li class="course">
+          {c.dishes.map((d) => (
+            <div class="dish">
+              <p class="dname">{en ? d.en : d.is}</p>
+              <p class="dalt" lang={en ? 'is' : 'en'}>{en ? d.is : d.en}</p>
+            </div>
+          ))}
+          <p class="wine"><span>{l('Vín', 'Wine')}</span> {c.wine}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="extras">
+      <div>
+        <h2 class="xh2">{l('Fordrykkir', 'Pre-drinks')}</h2>
+        <dl class="xlist">
+          {x.preDrinks.map((d) => <div><dt>{en ? d.nameEn : d.name}<span>{d.desc}</span></dt><dd>{d.price} kr.</dd></div>)}
+        </dl>
+      </div>
+      <div>
+        <h2 class="xh2">{en ? x.oyster.nameEn : x.oyster.name}</h2>
+        <dl class="xlist">
+          <div><dt>{en ? x.oyster.descEn : x.oyster.desc}<span lang={en ? 'is' : 'en'}>{en ? x.oyster.desc : x.oyster.descEn}</span></dt><dd>{en ? x.oyster.priceEn : x.oyster.price}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="wrap grid">
+      <Photo name="jol-forrettir" alt={l('Forréttir á jólaborðinu', 'Starters on the Christmas table')} class="g1" sizes="(max-width: 760px) 50vw, 25vw" />
+      <Photo name="jol-karfi" alt={l('Bakaður karfi með garðbaunum', 'Baked redfish with cannellini beans')} class="g2" sizes="(max-width: 760px) 50vw, 25vw" />
+      <Photo name="jol-lamb" alt={l('Confit lambaöxl með rifsberjum', 'Confit lamb shoulder with red currants')} class="g3" sizes="(max-width: 760px) 50vw, 25vw" />
+      <Photo name="jol-dessert" alt={l('Heslihnetukaka með krapís', 'Hazelnut cake with sorbet')} class="g4" sizes="(max-width: 760px) 50vw, 25vw" />
+    </div>
+  </section>
+
+  {!ended && (
+    <section class="wrap section xbook">
+      <h2 class="h2">{l('Bókaðu jólaborðið', 'Book your Christmas table')}</h2>
+      <p class="lead">{l('Fullkomið fyrir jólahittinginn, vinahópinn eða fjölskylduna. Fyrir stærri hópa mælum við með að bóka tímanlega.', 'Perfect for a Christmas get-together with friends, colleagues or family. Larger groups should book early.')}</p>
+      <div class="btn-row"><a class="btn btn-primary" href={booking}>{s.book}</a><a class="btn" href={p.menu}>{l('Venjulegi matseðillinn', 'Regular menu')}</a></div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .xhero { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding-top: 48px; }
+  .xhero-text { min-width: 0; }
+  .xh1 { font-size: clamp(56px, 8vw, 112px); line-height: .95; margin: 18px 0 20px; }
+  .xprice { margin-top: 24px; font-size: 16px; color: var(--muted); }
+  .xprice b { font-family: var(--serif); font-weight: 400; font-size: 34px; color: var(--accent); margin-right: 4px; }
+  .xbtns { margin-top: 32px; }
+  .xhero :global(.xhero-photo) { height: min(78vh, 760px); }
+  @media (max-width: 860px) {
+    .xhero { grid-template-columns: 1fr; gap: 28px; padding-top: 24px; }
+    .xhero :global(.xhero-photo) { order: -1; height: auto; aspect-ratio: 4 / 5; }
+  }
+
+  .xmenu { max-width: 900px; }
+  .prices-top { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: center; margin-bottom: 56px; }
+  .prices-top div { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: #FBF6EE; }
+  .prices-top span { display: block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .prices-top b { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.1; color: var(--accent); }
+  .prices-top p { grid-column: 1 / -1; color: var(--muted); font-size: 15px; }
+
+  .courses { list-style: none; margin: 0; padding: 0; counter-reset: c; }
+  .course { position: relative; padding: 32px 0 32px 72px; border-top: 1px solid var(--line); counter-increment: c; }
+  .course::before { content: counter(c); position: absolute; left: 0; top: 28px; font-family: var(--serif); font-size: 40px; color: var(--accent); line-height: 1; }
+  .dish + .dish { margin-top: 18px; }
+  .dname { font-family: var(--serif); font-size: 24px; line-height: 1.3; }
+  .dalt { font-style: italic; color: var(--muted); font-size: 16px; margin-top: 2px; }
+  .wine { margin-top: 14px; font-size: 15px; color: var(--ink-2); }
+  .wine span { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-right: 6px; }
+
+  .extras { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; margin-top: 56px; padding-top: 40px; border-top: 2px solid var(--accent); }
+  .xh2 { font-size: 30px; margin-bottom: 12px; }
+  .xlist { margin: 0; }
+  .xlist div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .xlist dt { font-weight: 500; }
+  .xlist dt span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+  .xlist dd { margin: 0; white-space: nowrap; font-family: var(--serif); font-size: 20px; }
+
+  .gallery { background: var(--ink); padding: 14px 0; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid :global(.photo) { aspect-ratio: 3 / 4; }
+
+  .xbook { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .xbook .btn-row { margin-top: 28px; justify-content: center; }
+
+  @media (max-width: 760px) {
+    .course { padding-left: 48px; }
+    .course::before { font-size: 30px; }
+    .dname { font-size: 20px; }
+    .extras { grid-template-columns: 1fr; gap: 32px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .prices-top b { font-size: 28px; white-space: nowrap; }
+  }
+</style>

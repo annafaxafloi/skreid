@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Síða fannst ekki">
+  <section class="wrap section" style="text-align:center; min-height: 50vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap: 16px">
+    <h1 style="font-size: clamp(44px, 6vw, 80px)">Síðan fannst ekki</h1>
+    <p class="en">Page not found</p>
+    <div class="btn-row" style="justify-content:center; margin-top: 16px">
+      <a class="btn btn-primary" href="/">Forsíða</a>
+      <a class="btn" href="/menu/">Matseðill</a>
+      <a class="btn" href={site.links.booking}>Bóka borð</a>
+    </div>
+  </section>
+</Base>

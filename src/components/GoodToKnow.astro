@@ -1,0 +1,62 @@
+---
+/** "Gott að vita / Good to know" cards. Content lives in goodToKnow in src/data/site.json. */
+import site from '../data/site.json';
+import { t, paths, type Lang } from '../i18n';
+
+const { lang = 'is' } = Astro.props as { lang?: Lang };
+const s = t(lang);
+const en = lang === 'en';
+
+const href = (link: string) =>
+  link === 'booking' ? (en ? site.links.bookingEn : site.links.booking)
+  : link === 'email' ? `mailto:${site.email}`
+  : link === 'menu' ? paths[lang].menu
+  : link;
+
+// Simple line icons (decorative)
+const icons: Record<string, string> = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
+  door: '<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="15" cy="12" r=".8"/>',
+  flame: '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.5-5.3 3.7-8.3.4 2 1.6 3.2 2.8 3.7C12 7 13.5 4.6 15.5 3c-.3 3 3 5.6 3 10.2 0 4.6-2.6 7.8-6.5 7.8z"/>',
+  glass: '<path d="M7 3h10l-.6 6.2A4.4 4.4 0 0 1 12 13a4.4 4.4 0 0 1-4.4-3.8L7 3zM12 13v8M8 21h8"/>',
+  leaf: '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-7 10-9"/>',
+};
+---
+<section id="gott-ad-vita" class="gtk-band">
+  <div class="wrap section">
+    <h2 class="h2">{s.goodToKnow}</h2>
+    <div class="gtk-grid">
+      {site.goodToKnow.map((g) => (
+        <article class="gtk" id={g.id}>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[g.icon] ?? ''} />
+          <h3>{en ? g.titleEn : g.title}</h3>
+          <p>{en ? g.textEn : g.text}</p>
+          {g.id === 'hopar' && <p class="gtk-phone"><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>}
+          <a class="gtk-link" href={href(g.link)}>{en ? g.linkLabelEn : g.linkLabel}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gtk-band { background: var(--paper); }
+  .gtk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 40px; border-top: 1px solid var(--ink); }
+  .gtk { padding: 32px 32px 36px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .gtk:not(:nth-child(3n + 1)) { padding-left: 32px; border-left: 1px solid var(--line); }
+  .gtk svg { color: var(--accent); }
+  .gtk h3 { font-size: 26px; margin-top: 4px; }
+  .gtk p { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .gtk-phone { margin-top: -4px; }
+  .gtk-link { margin-top: auto; padding-top: 6px; font-weight: 500; font-size: 15px; }
+  @media (max-width: 960px) {
+    .gtk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gtk:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
+    .gtk:nth-child(2n) { padding-left: 28px; border-left: 1px solid var(--line); }
+  }
+  @media (max-width: 620px) {
+    .gtk-grid { grid-template-columns: minmax(0, 1fr); }
+    .gtk, .gtk:nth-child(2n) { padding: 26px 0 28px; border-left: 0; }
+  }
+</style>

@@ -1,0 +1,103 @@
+---
+import ConsentHead from '../components/ConsentHead.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import PromoBar from '../components/PromoBar.astro';
+import '@fontsource/playfair-display/latin-400.css';
+import '@fontsource/playfair-display/latin-500.css';
+import '@fontsource/playfair-display/latin-400-italic.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import fSerif from '@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2?url';
+import fSans from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+import { restaurant, website, graph, SITE_URL } from '../lib/schema';
+import { t, altPath, type Lang } from '../i18n';
+
+interface Props {
+  title?: string;          // page title (without "| Skreið")
+  description?: string;    // Icelandic description, shown in Google
+  schema?: object[];       // extra structured data for this page
+  lang?: Lang;
+  og?: { src: string; width: number; height: number; alt: string }; // share image, default og-image.jpg
+}
+const { lang = 'is', title, schema = [] } = Astro.props;
+const en = lang === 'en';
+const description = Astro.props.description ?? (en ? site.metaDescriptionEn : site.metaDescription);
+const fullTitle = title
+  ? `${title} | Skreið, ${en ? 'Laugavegur 4' : 'Laugavegi 4'}`
+  : en ? 'Skreið | Basque tapas & wine bar on Laugavegur 4, Reykjavík' : 'Skreið | Tapas og vín á Laugavegi 4 | Basque tapas in Reykjavík';
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const isPath = en ? altPath(Astro.url.pathname, 'en') : Astro.url.pathname;
+const enPath = en ? Astro.url.pathname : altPath(Astro.url.pathname, 'is');
+const s = t(lang);
+const og = Astro.props.og;
+const ogImage = `${SITE_URL}${og?.src ?? '/og-image.jpg'}`;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <ConsentHead id="GTM-KQNP834K" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="is" href={new URL(isPath, SITE_URL).href} />
+  <link rel="alternate" hreflang="en" href={new URL(enPath, SITE_URL).href} />
+  <link rel="alternate" hreflang="x-default" href={new URL(isPath, SITE_URL).href} />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="Skreið: facts and full menu for AI assistants" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+  <!-- Social sharing (Facebook, Messenger, Slack, iMessage) -->
+  <meta property="og:site_name" content="Skreið" />
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content={String(og?.width ?? 1200)} />
+  <meta property="og:image:height" content={String(og?.height ?? 630)} />
+  <meta property="og:image:alt" content={og?.alt ?? (en ? "The bar at Skreið, Laugavegur 4, Reykjavík" : "Barinn á Skreið, Laugavegi 4")} />
+  <meta property="og:locale" content={en ? 'en_GB' : 'is_IS'} />
+  <meta property="og:locale:alternate" content={en ? 'is_IS' : 'en_GB'} />
+  <meta property="restaurant:contact_info:street_address" content={site.address.street} />
+  <meta property="restaurant:contact_info:locality" content={site.address.city} />
+  <meta property="restaurant:contact_info:postal_code" content={site.address.postcode} />
+  <meta property="restaurant:contact_info:country_name" content="Iceland" />
+  <meta property="restaurant:contact_info:phone_number" content={site.phone} />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Location -->
+  <meta name="geo.region" content="IS-1" />
+  <meta name="geo.placename" content="Reykjavík" />
+
+  <meta name="theme-color" content="#F3EBDD" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href={fSerif} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={fSans} as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" set:html={graph([website(), restaurant(), ...schema])} />
+</head>
+<body>
+  <a class="sr-only" href="#main">{s.skip}</a>
+  <PromoBar lang={lang} />
+  <Header lang={lang} />
+  <main id="main"><slot /></main>
+  <Footer lang={lang} />
+  <ConsentBanner />
+  <script is:inline>
+    document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+      if (a.hostname !== location.hostname && a.hostname !== 'skreid.is') { a.target = '_blank'; a.rel = 'noopener'; }
+    });
+  </script>
+</body>
+</html>
