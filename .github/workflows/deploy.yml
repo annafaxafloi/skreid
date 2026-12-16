@@ -30,5 +30,8 @@ jobs:
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          echo "Key: $(ssh-keygen -lf ~/.ssh/deploy_key 2>&1 | awk '{print $2, $3}')"
+          ssh-keyscan -T 15 -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts || echo "keyscan failed"
+          echo "Known hosts lines: $(wc -l < ~/.ssh/known_hosts)"
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes -o ConnectTimeout=20 "$SSH_USER@$SSH_HOST" 'echo SSH OK' || echo "ssh test failed: $?"
           rsync -rlptz --exclude '*-config.php' --exclude '_config.php' -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
